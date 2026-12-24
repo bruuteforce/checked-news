@@ -1,0 +1,222 @@
+name: News from an issue
+
+# Someone with write access opens an issue labelled "news-update" whose body holds
+# one fenced json block of checked items. This adds them to app.js, pushes a branch
+# and opens a pull request against main. It never writes to main: the live page
+# changes when the pull request is merged. Wrong JSON changes nothing and the
+# problem is commented on the issue.
+
+on:
+  issues:
+    types: [opened, labeled, edited]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: news-issue-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  pull-request:
+    if: github.event.issue.state == 'open' && contains(github.event.issue.labels.*.name, 'news-update')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Save the issue body
+        env:
+          BODY: ${{ github.event.issue.body }}
+        run: printf '%s' "$BODY" > "$RUNNER_TEMP/body.md"
+
+      - name: Patch app.js and open the pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          cat > "$RUNNER_TEMP/patch.mjs" <<'NODE'
+          import { readFileSync, writeFileSync } from 'node:fs';
+
+          const [appPath, bodyPath] = process.argv.slice(2);
+          const W = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+          const MS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+          const ML = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+          const bad = [];
+          const stop = (m) => { console.error(m); process.exit(2); };
+          const isoOk = (v) => {
+              if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+              const [y, m, d] = v.split('-').map(Number);
+              const t = new Date(Date.UTC(y, m - 1, d));
+              return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d;
+          };
+          const p = (v) => { const [y, m, d] = v.split('-').map(Number); return { y, m, d, w: new Date(Date.UTC(y, m - 1, d)).getUTCDay() }; };
+          const short = (v) => W[p(v).w].slice(0, 3) + ' ' + p(v).d;
+          const long = (v) => W[p(v).w] + ' ' + p(v).d + ' ' + ML[p(v).m - 1];
+          const dayLabel = (v) => p(v).d + ' ' + MS[p(v).m - 1];
+          const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+          const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+
+          const body = readFileSync(bodyPath, 'utf8');
+          let payload = null;
+          for (const m of body.matchAll(/```(?:json)?[ \t]*\r?\n([\s\S]*?)```/g)) {
+              try { payload = JSON.parse(m[1]); break; } catch { /* next block */ }
+          }
+          if (!payload) stop('No fenced json block in the issue body, or it is not valid JSON.');
+          if (!isoOk(payload.checked)) bad.push('checked must be YYYY-MM-DD, the day the items were checked');
+          if (!Array.isArray(payload.items) || !payload.items.length) bad.push('items must be a non-empty array');
+
+          const items = (Array.isArray(payload.items) ? payload.items : []).map((r, i) => {
+              const at = 'item ' + (i + 1) + ': ';
+              const it = {
+                  date: r.date,
+                  mark: r.mark,
+                  headline: String(r.headline || '').trim(),
+                  line: String(r.line || '').trim(),
+                  note: r.note ? String(r.note).trim() : '',
+                  sources: [],
+              };
+              if (!isoOk(r.date)) bad.push(at + 'date must be YYYY-MM-DD');
+              if (!['primary', 'two', 'caveat'].includes(r.mark)) bad.push(at + 'mark must be primary, two or caveat');
+              if (it.headline.length < 15 || it.headline.length > 200 || /[\r\n]/.test(it.headline)) bad.push(at + 'headline must be one line, 15 to 200 characters');
+              if (it.line.length < 30 || it.line.length > 1200 || /[\r\n]/.test(it.line)) bad.push(at + 'line must be one paragraph, 30 to 1200 characters');
+              if (it.note && /[\r\n]/.test(it.note)) bad.push(at + 'note must be one paragraph');
+              if (r.mark === 'caveat' && !it.note) bad.push(at + 'a caveat needs a note saying what is not confirmed');
+              for (const s of (Array.isArray(r.sources) ? r.sources : [])) {
+                  const href = String(s?.href || '').trim();
+                  if (!s?.label || !/^https:\/\/\S+$/.test(href) || !host(href)) bad.push(at + 'every source needs a label and an https link');
+                  else it.sources.push({ label: String(s.label).trim(), href });
+              }
+              if (!it.sources.length) bad.push(at + 'at least one source is required');
+              if (it.sources.length > 4) bad.push(at + 'no more than four sources');
+              if (r.mark === 'two' && new Set(it.sources.map((s) => host(s.href))).size < 2) bad.push(at + 'a two-source item needs links to two different outlets');
+              it.id = r.id ? String(r.id) : slug(it.headline);
+              return it;
+          });
+          if (bad.length) stop(bad.join('\n'));
+
+          const src = readFileSync(appPath, 'utf8');
+          if (!src.includes('var days = [')) stop('app.js does not contain the expected "var days = [" list, so nothing was changed.');
+
+          function arrayEnd(text, open) {
+              let depth = 0;
+              for (let i = open; i < text.length; i++) {
+                  const ch = text[i];
+                  if (ch === '"' || ch === "'" || ch === '`') {
+                      for (i++; i < text.length; i++) {
+                          if (text[i] === '\\') { i++; continue; }
+                          if (text[i] === ch) break;
+                      }
+                      continue;
+                  }
+                  if (ch === '[') depth++;
+                  else if (ch === ']') { depth--; if (depth === 0) return i; }
+              }
+              return -1;
+          }
+
+          function storySource(it, pad) {
+              const lines = [
+                  `id: ${JSON.stringify(it.id)}`,
+                  `date: ${JSON.stringify(dayLabel(it.date))}`,
+                  `mark: ${JSON.stringify(it.mark)}`,
+                  `headline: ${JSON.stringify(it.headline)}`,
+                  `line: ${JSON.stringify(it.line)}`,
+              ];
+              if (it.note) lines.push(`note: ${JSON.stringify(it.note)}`);
+              const sources = it.sources.map((s) => `{ label: ${JSON.stringify(s.label)}, href: ${JSON.stringify(s.href)} }`);
+              lines.push(`sources: [\n${pad}  ${sources.join(`,\n${pad}  `)}\n${pad}]`);
+              return `{\n${lines.map((l) => pad + l).join(',\n')}\n${pad.slice(2)}}`;
+          }
+
+          const fresh = items.filter((it) => !src.includes(JSON.stringify(it.headline)));
+          if (!fresh.length) {
+              console.log('ADDED=0');
+              console.log('CHECKED=' + payload.checked);
+              console.log('Every item in this issue is already on the page.');
+              process.exit(0);
+          }
+
+          const groups = [...src.matchAll(/short: "([^"]+)",\n\s*long: "([^"]+)",\n\s*stories: \[/g)].map((m) => ({
+              label: m[1],
+              open: m.index + m[0].length - 1,
+          }));
+          for (const g of groups) g.close = arrayEnd(src, g.open);
+          if (!groups.length || groups.some((g) => g.close < 0)) stop('could not find the day groups inside app.js, so nothing was changed.');
+
+          const edits = [];
+          for (const it of fresh) {
+              const label = short(it.date);
+              const group = groups.find((g) => g.label === label);
+              if (group) {
+                  let at = group.close - 1;
+                  while (/\s/.test(src[at])) at--;
+                  edits.push({ at: at + 1, text: `,\n      ${storySource(it, '        ')}` });
+              } else {
+                  const daysOpen = src.indexOf('[', src.indexOf('var days = '));
+                  const block = `\n  {\n    short: ${JSON.stringify(label)},\n    long: ${JSON.stringify(long(it.date))},\n    stories: [\n      ${storySource(it, '        ')}\n    ]\n  },`;
+                  edits.push({ at: daysOpen + 1, text: block });
+              }
+          }
+
+          let out = src;
+          for (const edit of edits.sort((a, b) => b.at - a.at)) {
+              out = out.slice(0, edit.at) + edit.text + out.slice(edit.at);
+          }
+
+          const checkedShort = short(payload.checked);
+          const checkedLong = long(payload.checked) + ' ' + p(payload.checked).y;
+          const before = out;
+          out = out.replace(/checked [A-Z][a-z]{2} \d{1,2} [A-Z][a-z]{2}/, `checked ${checkedShort}`);
+          out = out.replace(/Checked [A-Z][a-z]+ \d{1,2} [A-Z][a-z]+ \d{4}\./, `Checked ${checkedLong}.`);
+          if (out === before) stop('the "checked" date line in app.js did not match, so the run stopped rather than leaving a stale date.');
+
+          writeFileSync(appPath, out);
+          console.log('ADDED=' + fresh.length);
+          console.log('CHECKED=' + payload.checked);
+          fresh.forEach((it) => console.log(`  + ${it.date} ${short(it.date)} ${it.mark} ${it.headline}`));
+          NODE
+
+          REPO="$GITHUB_REPOSITORY"
+          say() { gh api -X POST "repos/$REPO/issues/$ISSUE/comments" -f body="$1" > /dev/null; }
+
+          if ! node "$RUNNER_TEMP/patch.mjs" app.js "$RUNNER_TEMP/body.md" > "$RUNNER_TEMP/out.txt" 2> "$RUNNER_TEMP/err.txt"; then
+            say "Nothing was changed. $(cat "$RUNNER_TEMP/err.txt")"
+            exit 1
+          fi
+
+          ADDED=$(sed -n 's/^ADDED=//p' "$RUNNER_TEMP/out.txt")
+          CHECKED=$(sed -n 's/^CHECKED=//p' "$RUNNER_TEMP/out.txt")
+
+          if [ "$ADDED" = "0" ]; then
+            say "Nothing to do: every item in this issue is already on the page."
+            exit 0
+          fi
+
+          BRANCH="news-$CHECKED-issue-$ISSUE"
+          if git ls-remote --exit-code --heads origin "$BRANCH" > /dev/null 2>&1; then
+            echo "Branch $BRANCH already exists, so this run changed nothing."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add app.js
+          git commit -m "$CHECKED: $ADDED verified item(s) from issue #$ISSUE"
+          git push -q origin "HEAD:refs/heads/$BRANCH"
+
+          PR=$(gh api -X POST "repos/$REPO/pulls" \
+            -f title="$CHECKED: $ADDED new verified item(s)" \
+            -f head="$BRANCH" -f base=main \
+            -f body="Built from issue #$ISSUE. Merging this changes the live page." \
+            --jq .html_url)
+
+          say "Pull request opened: $PR
+
+          $(grep '^  + ' "$RUNNER_TEMP/out.txt")"
+          gh api -X PATCH "repos/$REPO/issues/$ISSUE" -f state=closed -f state_reason=completed > /dev/null
+          echo "done: $PR"
