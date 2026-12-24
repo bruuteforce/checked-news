@@ -14316,6 +14316,27 @@ var days = [
           { label: "Amu TV, carrying the NDR report", href: "https://amu.tv/259408/" },
           { label: "MDR", href: "https://www.mdr.de/mdr-aktuell-nachrichtenradio/audio/audio-3672530.html" }
         ]
+      },
+      {
+        id: "two-australian-regulators-went-offline-for-the-holidays-on-c",
+        date: "23 Dec",
+        mark: "primary",
+        headline: "Two Australian regulators went offline for the holidays on cyber advice",
+        line: "The Tax Office takes some services offline from 24 December to 4 January and says its systems were not breached; the communications regulator suspends some online services from midday on 24 December, with BetStop still running. Both acted on advice from Home Affairs and the Australian Signals Directorate about emerging internet-facing threats.",
+        sources: [
+          { label: "Australian Tax Office", href: "https://www.ato.gov.au/media-centre/ato-takes-precautionary-steps-to-strengthen-system-security" },
+          { label: "ACMA", href: "https://www.acma.gov.au/temporary-changes-acma-online-services" }
+        ]
+      },
+      {
+        id: "treasury-set-the-test-for-letting-states-regulate-stablecoin",
+        date: "23 Dec",
+        mark: "primary",
+        headline: "Treasury set the test for letting states regulate stablecoin issuers",
+        line: "The final rule sets out the principles for deciding whether a state regime is \"substantially similar\" to the federal one, which is what lets an issuer with up to $10 billion in outstanding tokens choose state supervision. It also lets existing state-licensed issuers keep running for up to twelve months while the certification process moves.",
+        sources: [
+          { label: "US Treasury", href: "https://home.treasury.gov/news/press-releases/sb0721" }
+        ]
       }
     ]
   },
@@ -14478,7 +14499,7 @@ function App() {
       Header,
       {
         title: "A news page you can check",
-        fact: `${total} stories, checked Thu 24 Dec`,
+        fact: `${total} stories, checked Thu 24`,
         intro: "Every item here traces to a primary document, or to two independent outlets that agree. Each one carries the mark for which, and the links to see for yourself."
       }
     ),
