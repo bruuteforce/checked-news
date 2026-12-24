@@ -14337,6 +14337,74 @@ var days = [
         sources: [
           { label: "US Treasury", href: "https://home.treasury.gov/news/press-releases/sb0721" }
         ]
+      },
+      {
+        id: "saudi-strikes-hit-a-market-in-sanaa-and-the-only-casualty-fi",
+        date: "23 Dec",
+        mark: "caveat",
+        headline: "Saudi strikes hit a market in Sanaa, and the only casualty figures come from the Houthis",
+        line: "A strike on a market in the Bani al-Harith district of Sanaa killed one person and wounded eight, and a strike in Taiz wounded three more, said Anees al-Asbahi, spokesman for the Houthi-run health ministry, who blamed Saudi Arabia. The Houthis' Al-Masirah television reported that 21 shops burned at the market and said there were further strikes on the city.",
+        note: "The toll rests on one side of the war, and the figures differ between reports: the AP account gives one dead and eight wounded in Sanaa, Xinhua gives one dead and 11 wounded across both attacks. Saudi Arabia did not respond to a request for comment, and no independent count was available.",
+        sources: [
+          { label: "AP, via Naharnet", href: "https://www.naharnet.com/stories/en/324630" },
+          { label: "Xinhua", href: "https://english.news.cn/20261224/5efa6f6fc3d740f08c0a7a4aa793b814/c.html" }
+        ]
+      },
+      {
+        id: "serbia-s-speaker-handed-dejan-soskic-the-mandate-to-form-a-g",
+        date: "23 Dec",
+        mark: "two",
+        headline: "Serbia's speaker handed Dejan Soskic the mandate to form a government",
+        line: "Aleksandar Cupic, the parliament speaker who is acting as president, proposed Soskic after consultations with the parties elected on 25 October, when the student movement's list won a landslide. Soskic is a university professor, businessman and former central bank governor. The Student List said it expects a cabinet of 19 or 20 ministries by mid-January; the opposition Serbian Progressive Party said it will not back him, questioning his political legitimacy.",
+        sources: [
+          { label: "RTS", href: "https://www.rts.rs/lat/vesti/politika/6113339/cupic-poverio-mandat-soskicu-znacice-nam-finansijski-strucnjak-na-celu-vlade.html" },
+          { label: "N1", href: "https://n1info.rs/english/news/cupic-formally-proposes-dejan-soskic-for-pm-designate-new-government-expected-by-mid-january/" },
+          { label: "Reuters", href: "https://www.devdiscourse.com/article/international/4025328-serbia-gives-dejan-soskic-mandate-to-form-government" }
+        ]
+      },
+      {
+        id: "japan-enacted-a-law-cutting-31-proportional-representation-s",
+        date: "23 Dec",
+        mark: "two",
+        headline: "Japan enacted a law cutting 31 proportional representation seats, its largest postwar reduction",
+        line: "The upper house passed the bill 145 to 99 on the last day of an extended 80-day Diet session, with the ruling LDP, its coalition partner the Japan Innovation Party and the opposition Democratic Party for the People behind it. Proportional representation seats fall from 176 to 145 in the 465-member lower house, the Chugoku and Shikoku blocks merge, and the allocation formula shifts toward smaller parties. Other opposition parties argued the cut weakens proportional representation. The law is expected to take effect in 2027.",
+        sources: [
+          { label: "NHK World", href: "https://www3.nhk.or.jp/nhkworld/news/20261223de96536/" },
+          { label: "Kyodo News", href: "https://english.kyodonews.net/articles/-/95341" }
+        ]
+      },
+      {
+        id: "washington-and-beijing-extended-their-trade-truce-by-six-mon",
+        date: "23 Dec",
+        mark: "two",
+        headline: "Washington and Beijing extended their trade truce by six months, to 10 July 2027",
+        line: "Treasury Secretary Scott Bessent and Trade Representative Jamieson Greer announced the extension of the Busan agreement in a joint statement, saying it \"avoids unnecessary disruption to the economy\". The truce, struck in October 2025, had been due to expire on 10 January; it lowered tariffs between the two economies and suspended export controls, including Chinese restrictions on rare earths. China had not commented when the announcement was made. Trump, at a bill signing in Florida, said the extension would \"avoid further escalation\".",
+        sources: [
+          { label: "BBC", href: "https://www.bbc.com/news/articles/cwr55m6j35r9o" },
+          { label: "Politico", href: "https://www.politico.com/news/2026/12/23/us-china-agree-to-six-month-extension-of-trade-truce-01227067" }
+        ]
+      },
+      {
+        id: "a-48-hour-christmas-ceasefire-began-in-ukraine-after-a-day-o",
+        date: "23 Dec",
+        mark: "two",
+        headline: "A 48-hour Christmas ceasefire began in Ukraine after a day of heavy Russian strikes",
+        line: "The truce took effect at 23:00 Kyiv time on Wednesday, the first of three 48-hour pauses agreed for Christmas, New Year and Orthodox Christmas. Both defence ministries said they would observe it, and both said they would respond to violations. Before it began, Russian missiles and drones hit Kyiv, Zaporizhzhia and Dnipro, killing at least 16 people according to the BBC and at least 19 according to ABC. Ukraine's foreign minister said a Russian strike hit the International Committee of the Red Cross delegation building in central Kyiv and set it on fire; the ICRC condemned the strike and said one person was lightly injured.",
+        sources: [
+          { label: "BBC", href: "https://www.bbc.com/news/articles/c9m228j70d4go" },
+          { label: "ABC News", href: "https://www.abc.net.au/news/2026-12-24/ukraine-russia-ceasefire-strikes/107533644" }
+        ]
+      },
+      {
+        id: "the-un-general-assembly-appointed-catherine-pollard-caretake",
+        date: "23 Dec",
+        mark: "primary",
+        headline: "The UN General Assembly appointed Catherine Pollard caretaker secretary-general",
+        line: "With the Security Council unable to agree on a nominee, the 193-member Assembly appointed Pollard, currently under-secretary-general for management strategy, policy and compliance, by acclamation for a term running from 1 January to 28 February 2027. She took the oath of office the same day and will be the first woman to lead the organisation. Guterres's second term ends on 31 December, and the resolution stresses that the selection of his successor continues.",
+        sources: [
+          { label: "UN News", href: "https://news.un.org/en/story/2026/12/1169065" },
+          { label: "General Assembly draft resolution A/81/L.45", href: "https://www.un.org/pga/81/documents/draft-resolution-caretaker-secretary-general-22-december-2026/" }
+        ]
       }
     ]
   },
@@ -14388,6 +14456,28 @@ var days = [
         sources: [
           { label: "NBC News, on the GSA", href: "https://www.nbcnews.com/politics/trump-administration/trump-administration-sell-red-cross-headquarters-presidents-library-rcna615951" },
           { label: "AP", href: "https://apnews.com/article/trump-library-red-cross-headquarters-sale-27a6939aa3258be9dc492d9846bba645" }
+        ]
+      },
+      {
+        id: "clint-eastwood-died-at-96",
+        date: "22 Dec",
+        mark: "two",
+        headline: "Clint Eastwood died at 96",
+        line: "Eastwood died of natural causes on Tuesday at his ranch in Carmel, California, his family's spokesperson said. He played the Man with No Name in Sergio Leone's westerns and Harry Callahan in Dirty Harry, then won Oscars as director of \"Unforgiven\" and \"Million Dollar Baby\". He was 96, and is survived by eight children.",
+        sources: [
+          { label: "AP", href: "https://apnews.com/article/clint-eastwood-died-94b492531f9e32c150aeeb2c8f4bfe4f" },
+          { label: "BBC", href: "https://www.bbc.com/news/articles/cle0xl2xxx7o" }
+        ]
+      },
+      {
+        id: "trump-said-he-had-no-immediate-plan-to-strike-iran-after-mee",
+        date: "22 Dec",
+        mark: "two",
+        headline: "Trump said he had no immediate plan to strike Iran after meeting Israel's Eisenkot",
+        line: "The two met for more than an hour at Mar-a-Lago on Tuesday, Trump's first face-to-face meeting with Eisenkot since he replaced Benjamin Netanyahu as Israeli prime minister this month. Trump said Iran was \"doing very poorly\" and that \"we have no immediate plan at all\", after Netanyahu had urged new strikes on Iran earlier the same day. Trump also said he discussed his plan to end US military aid to Israel by the end of 2026, saying Israel no longer needs the money.",
+        sources: [
+          { label: "AP", href: "https://apnews.com/article/trump-eisenkot-israel-iran-gaza-syria-661aee895953eaab69243c6b619f54e3" },
+          { label: "The Guardian", href: "https://www.theguardian.com/world/2026/dec/22/donald-trump-israel-gadi-eisenkot-mar-a-lago" }
         ]
       }
     ]
