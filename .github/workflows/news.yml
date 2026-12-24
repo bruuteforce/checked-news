@@ -101,6 +101,29 @@ jobs:
           const src = readFileSync(appPath, 'utf8');
           if (!src.includes('var days = [')) stop('app.js does not contain the expected "var days = [" list, so nothing was changed.');
 
+          const HEADER = /stories, checked [^`"\\]+/;
+          const CLOSING = /Checked [A-Za-z]+ \d{1,2} [A-Za-z]+ \d{4}\./;
+          const MONTH_INDEX = Object.fromEntries(ML.map((name, i) => [name.toLowerCase(), i + 1]));
+
+          function dateInFile(text) {
+              const line = text.match(CLOSING);
+              if (!line) return null;
+              const words = line[0].replace(/^Checked /, '').replace(/\.$/, '').split(' ');
+              if (words.length !== 4) return null;
+              const month = MONTH_INDEX[words[2].toLowerCase()];
+              if (!month) return null;
+              const iso = words[3] + '-' + String(month).padStart(2, '0') + '-' + words[1].padStart(2, '0');
+              return isoOk(iso) ? iso : null;
+          }
+
+          if (!HEADER.test(src)) stop('could not find the "stories, checked ..." line in app.js, so nothing was changed.');
+          if (!CLOSING.test(src)) stop('could not find the "Checked ... ." closing line in app.js, so nothing was changed.');
+
+          const existing = dateInFile(src);
+          const checked = existing && existing > payload.checked ? existing : payload.checked;
+          const checkedShort = short(checked);
+          const checkedLong = long(checked) + ' ' + p(checked).y;
+
           function arrayEnd(text, open) {
               let depth = 0;
               for (let i = open; i < text.length; i++) {
@@ -133,55 +156,59 @@ jobs:
           }
 
           const fresh = items.filter((it) => !src.includes(JSON.stringify(it.headline)));
-          if (!fresh.length) {
-              console.log('ADDED=0');
-              console.log('CHECKED=' + payload.checked);
-              console.log('Every item in this issue is already on the page.');
-              process.exit(0);
-          }
+          let out = src;
+          if (fresh.length) {
+              const groups = [...src.matchAll(/short: "([^"]+)",\n\s*long: "([^"]+)",\n\s*stories: \[/g)].map((m) => ({
+                  label: m[1],
+                  open: m.index + m[0].length - 1,
+              }));
+              for (const g of groups) g.close = arrayEnd(src, g.open);
+              if (!groups.length || groups.some((g) => g.close < 0)) stop('could not find the day groups inside app.js, so nothing was changed.');
 
-          const groups = [...src.matchAll(/short: "([^"]+)",\n\s*long: "([^"]+)",\n\s*stories: \[/g)].map((m) => ({
-              label: m[1],
-              open: m.index + m[0].length - 1,
-          }));
-          for (const g of groups) g.close = arrayEnd(src, g.open);
-          if (!groups.length || groups.some((g) => g.close < 0)) stop('could not find the day groups inside app.js, so nothing was changed.');
-
-          const edits = [];
-          for (const it of fresh) {
-              const label = short(it.date);
-              const group = groups.find((g) => g.label === label);
-              if (group) {
-                  let at = group.close - 1;
-                  while (/\s/.test(src[at])) at--;
-                  edits.push({ at: at + 1, text: `,\n      ${storySource(it, '        ')}` });
-              } else {
-                  const daysOpen = src.indexOf('[', src.indexOf('var days = '));
-                  const block = `\n  {\n    short: ${JSON.stringify(label)},\n    long: ${JSON.stringify(long(it.date))},\n    stories: [\n      ${storySource(it, '        ')}\n    ]\n  },`;
-                  edits.push({ at: daysOpen + 1, text: block });
+              const edits = [];
+              for (const it of fresh) {
+                  const label = short(it.date);
+                  const group = groups.find((g) => g.label === label);
+                  if (group) {
+                      let at = group.close - 1;
+                      while (/\s/.test(src[at])) at--;
+                      edits.push({ at: at + 1, text: `,\n      ${storySource(it, '        ')}` });
+                  } else {
+                      const daysOpen = src.indexOf('[', src.indexOf('var days = '));
+                      const block = `\n  {\n    short: ${JSON.stringify(label)},\n    long: ${JSON.stringify(long(it.date))},\n    stories: [\n      ${storySource(it, '        ')}\n    ]\n  },`;
+                      edits.push({ at: daysOpen + 1, text: block });
+                  }
+              }
+              for (const edit of edits.sort((a, b) => b.at - a.at)) {
+                  out = out.slice(0, edit.at) + edit.text + out.slice(edit.at);
               }
           }
 
-          let out = src;
-          for (const edit of edits.sort((a, b) => b.at - a.at)) {
-              out = out.slice(0, edit.at) + edit.text + out.slice(edit.at);
-          }
+          const headerBefore = out.match(HEADER)[0];
+          const closingBefore = out.match(CLOSING)[0];
+          out = out.replace(HEADER, `stories, checked ${checkedShort}`);
+          out = out.replace(CLOSING, `Checked ${checkedLong}.`);
+          const changed = out.match(HEADER)[0] !== headerBefore || out.match(CLOSING)[0] !== closingBefore;
 
-          const checkedShort = short(payload.checked);
-          const checkedLong = long(payload.checked) + ' ' + p(payload.checked).y;
-          const before = out;
-          out = out.replace(/checked [A-Z][a-z]{2} \d{1,2} [A-Z][a-z]{2}/, `checked ${checkedShort}`);
-          out = out.replace(/Checked [A-Z][a-z]+ \d{1,2} [A-Z][a-z]+ \d{4}\./, `Checked ${checkedLong}.`);
-          if (out === before) stop('the "checked" date line in app.js did not match, so the run stopped rather than leaving a stale date.');
+          if (!out.includes(`stories, checked ${checkedShort}`)) stop('the header line could not be written, so nothing was saved.');
+          if (!out.includes(`Checked ${checkedLong}.`)) stop('the closing line could not be written, so nothing was saved.');
+
+          console.log('ADDED=' + fresh.length);
+          console.log('CHANGED=' + (changed ? 1 : 0));
+          console.log('CHECKED=' + checked);
+          if (fresh.length === 0 && !changed) {
+              console.log('Every item in this issue is already on the page, and the checked date is unchanged.');
+              process.exit(0);
+          }
+          fresh.forEach((it) => console.log(`  + ${it.date} ${short(it.date)} ${it.mark} ${it.headline}`));
+          if (changed) console.log(`  ~ header and closing line now read ${checkedShort} / ${checkedLong}`);
 
           writeFileSync(appPath, out);
-          console.log('ADDED=' + fresh.length);
-          console.log('CHECKED=' + payload.checked);
-          fresh.forEach((it) => console.log(`  + ${it.date} ${short(it.date)} ${it.mark} ${it.headline}`));
           NODE
 
           REPO="$GITHUB_REPOSITORY"
           say() { gh api -X POST "repos/$REPO/issues/$ISSUE/comments" -f body="$1" > /dev/null; }
+          trap 'say "The run stopped at this command: $BASH_COMMAND"' ERR
 
           if ! node "$RUNNER_TEMP/patch.mjs" app.js "$RUNNER_TEMP/body.md" > "$RUNNER_TEMP/out.txt" 2> "$RUNNER_TEMP/err.txt"; then
             say "Nothing was changed. $(cat "$RUNNER_TEMP/err.txt")"
@@ -189,31 +216,48 @@ jobs:
           fi
 
           ADDED=$(sed -n 's/^ADDED=//p' "$RUNNER_TEMP/out.txt")
+          CHANGED=$(sed -n 's/^CHANGED=//p' "$RUNNER_TEMP/out.txt")
           CHECKED=$(sed -n 's/^CHECKED=//p' "$RUNNER_TEMP/out.txt")
 
-          if [ "$ADDED" = "0" ]; then
-            say "Nothing to do: every item in this issue is already on the page."
+          if [ "$ADDED" = "0" ] && [ "$CHANGED" = "0" ]; then
+            say "Nothing to do: every item in this issue is already on the page, and the checked date is unchanged."
             exit 0
+          fi
+
+          if [ "$ADDED" = "0" ]; then
+            TITLE="$CHECKED: checked date only, no new items"
+            MESSAGE="$CHECKED: date line only, no new items from issue #$ISSUE"
+          else
+            TITLE="$CHECKED: $ADDED new verified item(s)"
+            MESSAGE="$CHECKED: $ADDED verified item(s) from issue #$ISSUE"
           fi
 
           BRANCH="news-$CHECKED-issue-$ISSUE"
           if git ls-remote --exit-code --heads origin "$BRANCH" > /dev/null 2>&1; then
-            echo "Branch $BRANCH already exists, so this run changed nothing."
-            exit 0
+            echo "Branch $BRANCH already exists, so this run only opens the pull request for it."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git checkout -b "$BRANCH"
+            git add app.js
+            git commit -m "$MESSAGE"
+            git push -q origin "HEAD:refs/heads/$BRANCH"
           fi
 
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b "$BRANCH"
-          git add app.js
-          git commit -m "$CHECKED: $ADDED verified item(s) from issue #$ISSUE"
-          git push -q origin "HEAD:refs/heads/$BRANCH"
-
-          PR=$(gh api -X POST "repos/$REPO/pulls" \
-            -f title="$CHECKED: $ADDED new verified item(s)" \
+          if ! PR=$(gh api -X POST "repos/$REPO/pulls" \
+            -f title="$TITLE" \
             -f head="$BRANCH" -f base=main \
             -f body="Built from issue #$ISSUE. Merging this changes the live page." \
-            --jq .html_url)
+            --jq .html_url 2>&1); then
+            HINT=""
+          case "$PR" in
+            *"not accessible by integration"*|*"Resource not accessible"*)
+              HINT=" That refusal is a repository setting, not the workflow: open Settings, then Actions, then General, then Workflow permissions, and tick Allow GitHub Actions to create and approve pull requests. Then re-run this job. The branch is already pushed, so a re-run only opens the pull request." ;;
+          esac
+            say "The branch $BRANCH is pushed, but GitHub refused to open the pull request. It said: $PR$HINT"
+            echo "$PR"
+            exit 1
+          fi
 
           say "Pull request opened: $PR
 
