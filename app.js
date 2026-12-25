@@ -14291,6 +14291,102 @@ var MARKS = {
 };
 var days = [
   {
+    short: "Thu 24",
+    long: "Thursday 24 December",
+    stories: [
+      {
+        id: "a-suicide-bomber-killed-at-least-27-people-at-a-funeral-in-n",
+        date: "24 Dec",
+        mark: "two",
+        headline: "A suicide bomber killed at least 27 people at a funeral in northwestern Pakistan",
+        line: "The bomber detonated among mourners at funeral prayers in Qambar Khel village in the Bara subdivision of Khyber district, Khyber Pakhtunkhwa province, on Thursday. Police and rescue officials put the toll at 27 dead and about 20 wounded; provincial officials had earlier reported 18 dead. No group claimed the attack. Provincial police blamed the Pakistan Taliban, which denied responsibility and condemned the bombing.",
+        sources: [
+          { label: "AP", href: "https://apnews.com/article/pakistan-funeral-bombing-northwest-85b9b651ac246fdf24edbb4fc076f188" },
+          { label: "Al Jazeera", href: "https://www.aljazeera.com/news/2026/12/24/bomb-kills-at-least-10-people-at-funeral-ceremony-in-northwestern-pakistan" }
+        ]
+      },
+      {
+        id: "afghanistan-said-it-struck-a-pakistani-intelligence-site-and",
+        date: "24 Dec",
+        mark: "two",
+        headline: "Afghanistan said it struck a Pakistani intelligence site, and Pakistan called the claim baseless",
+        line: "Afghanistan's defence ministry said on Thursday that its forces struck a joint intelligence facility in North Waziristan, which it said housed Pakistani intelligence personnel and fighters from Daesh and other groups, in retaliation for Pakistani strikes in Paktika a day earlier. Pakistan's information ministry dismissed the account as fabricated and said no such strike took place, calling the claim a distraction from militant groups operating from Afghan soil.",
+        sources: [
+          { label: "AP", href: "https://apnews.com/article/afghanistan-retaliatory-strikes-northwestern-pakistan-ff195714d5c2c966518d5d9cdf9238db" },
+          { label: "Arab News Pakistan", href: "https://www.arabnews.pk/pakistan/islamabad-rejects-afghanistans-claims-of-striking-intelligence-facility-in-north-west-pakistan-3010924" }
+        ]
+      },
+      {
+        id: "trump-said-he-will-sign-the-bill-curbing-china-s-access-to-a",
+        date: "24 Dec",
+        mark: "two",
+        headline: "Trump said he will sign the bill curbing China's access to advanced AI chips",
+        line: "Trump told NBC News on Thursday that he would not veto the legislation, which Congress approved with overwhelming support, and said he would use the discretion it gives him over which chips may still be sold. The law gives Congress a role in advanced chip exports, requires companies to track chips to curb smuggling and presses allies to restrict sales of chipmaking equipment. China's foreign ministry said it would take resolute measures to protect its interests.",
+        sources: [
+          { label: "AP", href: "https://apnews.com/article/trump-china-ai-chip-controls-congress-315ba62255081296ea4ecfecb404d7b1" },
+          { label: "The Guardian", href: "https://www.theguardian.com/us-news/2026/dec/24/trump-china-chip-crackdown-cuba-military" }
+        ]
+      },
+      {
+        id: "trump-said-he-will-decide-within-weeks-whether-to-take-milit",
+        date: "24 Dec",
+        mark: "two",
+        headline: "Trump said he will decide within weeks whether to take military action against Cuba",
+        line: "In a Christmas Eve phone call with NBC News, Trump said \"we don't know, but over the next couple of weeks we'll figure it out\", and that Cuba \"can't have anything that's even potentially offensive\". He said Secretary of State Marco Rubio had been speaking to Cuba a lot, and that \"nobody knows\" whether military action would change the island's leadership. He added that Cuba is \"a little bit early on the schedule\".",
+        sources: [
+          { label: "NBC News", href: "https://www.nbcnews.com/politics/donald-trump/trump-decide-military-action-cuba-weapons-rcna616313" },
+          { label: "AFP", href: "https://www.afp.com/en/trump-says-weighing-whether-cuba-military-action-necessary-nbc" }
+        ]
+      },
+      {
+        id: "ukraine-s-christmas-ceasefire-largely-held-on-its-first-day-",
+        date: "24 Dec",
+        mark: "two",
+        headline: "Ukraine's Christmas ceasefire largely held on its first day, with both sides alleging violations",
+        line: "The US-brokered truce took effect at 23:01 on Wednesday and is due to expire at 23:01 on Friday. Zelensky said most of the front was \"calm\" but that civilians had been killed by Russian shelling and drones on the front line. Russia's defence ministry said its forces were observing the truce and had logged 346 Ukrainian violations; Ukraine's General Staff said it had recorded more than 100 Russian ones. Putin called the violations minor. Russian strikes in the hours before the truce killed at least 17 people, officials said.",
+        sources: [
+          { label: "AP", href: "https://apnews.com/article/russia-ukraine-war-ceasefire-trump-e3b92129ffc2db9cc4e56f2ef914c482" },
+          { label: "CBC, with Reuters", href: "https://www.cbc.ca/news/world/christmas-truce-ukraine-russia-9.7474142" }
+        ]
+      },
+      {
+        id: "iran-said-11-vessels-hit-sea-mines-near-the-strait-of-hormuz",
+        date: "24 Dec",
+        mark: "caveat",
+        headline: "Iran said 11 vessels hit sea mines near the Strait of Hormuz in two days",
+        line: "Iran's army said four more oil tankers caught fire after striking sea mines between Wednesday night and Thursday morning, bringing the two-day total to 11 in the eastern Strait of Hormuz and the western Gulf of Oman. It said the tankers had switched off their identification systems and ignored Iran's passage requirements, and described them as non-compliant.",
+        note: "The count is Iran's own, carried by the semi-official Tasnim agency and Iranian state media. Euronews said it could not independently verify the videos or the number of vessels, and no shipping authority has confirmed the figure. Iran's Revolutionary Guards also said they destroyed a fourth US unmanned vessel in the strait.",
+        sources: [
+          { label: "Euronews", href: "https://www.euronews.com/2026/12/24/iran-says-four-oil-tankers-hit-sea-mines-and-caught-fire-in-strait-of-hormuz" },
+          { label: "Dawn, citing Al Jazeera", href: "https://www.dawn.com/news/2053442/iran-says-four-more-tankers-hit-sea-mines-east-of-strait-of-hormuz" }
+        ]
+      },
+      {
+        id: "the-death-toll-from-the-peru-landslide-rose-to-64-with-60-pe",
+        date: "24 Dec",
+        mark: "two",
+        headline: "The death toll from the Peru landslide rose to 64, with 60 people still missing",
+        line: "The provincial prosecutor for Puno, Emil Mamani, gave the figure on Thursday, up from 61 earlier in the day and 54 on Wednesday. The mudslide struck a stretch of the Interoceanic Highway near San Gaban in Puno on Monday night, burying buses and cars. The National Institute of Civil Defence reported 59 injured, and about 10,000 residents of San Gaban were cut off after the slide destroyed 2.4km of road.",
+        sources: [
+          { label: "Anadolu Agency", href: "https://www.aa.com.tr/en/americas/death-toll-in-peru-landslide-climbs-to-64-as-rescue-operations-continue/4170490" },
+          { label: "France 24", href: "https://www.france24.com/es/am%C3%A9rica-latina/20261224-asciende-a-64-el-n%C3%BAmero-de-muertos-por-una-avalancha-de-lodo-en-per%C3%BA-60-personas-siguen-desaparecidas" }
+        ]
+      },
+      {
+        id: "flooding-in-congo-s-capital-killed-at-least-115-people-over-",
+        date: "24 Dec",
+        mark: "two",
+        headline: "Flooding in Congo's capital killed at least 115 people over four days",
+        line: "Days of heavy rain flooded Kinshasa from Monday through Thursday, killing at least 115 people, authorities said. A health ministry report seen by Reuters put the toll at 81 dead on Wednesday and Thursday alone, with 12 people missing, more than 5,600 households affected, at least 10 health facilities damaged and wells and latrines hit.",
+        sources: [
+          { label: "AP", href: "https://apnews.com/article/congo-flooding-kinshasa-91d8e043e8760a68902b659ddaf03b6e" },
+          { label: "BBC", href: "https://www.bbc.com/news/articles/cmx22n1ekdz3o" },
+          { label: "Reuters", href: "https://www.devdiscourse.com/article/international/4025822-reuters-world-news-summary" }
+        ]
+      }
+    ]
+  },
+  {
     short: "Wed 23",
     long: "Wednesday 23 December",
     stories: [
@@ -14589,7 +14685,7 @@ function App() {
       Header,
       {
         title: "A news page you can check",
-        fact: `${total} stories, checked Thu 24`,
+        fact: `${total} stories, checked Fri 25`,
         intro: "Every item here traces to a primary document, or to two independent outlets that agree. Each one carries the mark for which, and the links to see for yourself."
       }
     ),
@@ -14633,7 +14729,7 @@ function App() {
       ] })
     ] }),
     /* @__PURE__ */ jsx(Group, { label: "Left out", heading: true, children: /* @__PURE__ */ jsx(Callout, { title: "Two claims dropped", tone: "note", children: "The IRGC saying four oil tankers hit mines in the Strait of Hormuz: one side's claim, with no independent confirmation. And harassment allegations against Cockroach party volunteers: one outlet only." }) }),
-    /* @__PURE__ */ jsx(Closing, { children: "Checked Thursday 24 December 2026. No item here is an outlet's unsourced claim; any that rest on a single account are marked so." })
+    /* @__PURE__ */ jsx(Closing, { children: "Checked Friday 25 December 2026. No item here is an outlet's unsourced claim; any that rest on a single account are marked so." })
   ] });
 }
 
