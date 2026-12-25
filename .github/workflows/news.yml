@@ -103,7 +103,11 @@ jobs:
 
           const HEADER = /stories, checked [^`"\\]+/;
           const CLOSING = /Checked [A-Za-z]+ \d{1,2} [A-Za-z]+ \d{4}\./;
+          const GROUP = /short: "([^"]+)",\n\s*long: "([^"]+)",\n\s*stories: \[/g;
           const MONTH_INDEX = Object.fromEntries(ML.map((name, i) => [name.toLowerCase(), i + 1]));
+
+          if (!HEADER.test(src)) stop('could not find the "stories, checked ..." line in app.js, so nothing was changed.');
+          if (!CLOSING.test(src)) stop('could not find the "Checked ... ." closing line in app.js, so nothing was changed.');
 
           function dateInFile(text) {
               const line = text.match(CLOSING);
@@ -116,15 +120,12 @@ jobs:
               return isoOk(iso) ? iso : null;
           }
 
-          if (!HEADER.test(src)) stop('could not find the "stories, checked ..." line in app.js, so nothing was changed.');
-          if (!CLOSING.test(src)) stop('could not find the "Checked ... ." closing line in app.js, so nothing was changed.');
-
           const existing = dateInFile(src);
           const checked = existing && existing > payload.checked ? existing : payload.checked;
           const checkedShort = short(checked);
           const checkedLong = long(checked) + ' ' + p(checked).y;
 
-          function arrayEnd(text, open) {
+          function scanBalanced(text, open, openCh, closeCh) {
               let depth = 0;
               for (let i = open; i < text.length; i++) {
                   const ch = text[i];
@@ -135,13 +136,55 @@ jobs:
                       }
                       continue;
                   }
-                  if (ch === '[') depth++;
-                  else if (ch === ']') { depth--; if (depth === 0) return i; }
+                  if (ch === openCh) depth++;
+                  else if (ch === closeCh) { depth--; if (depth === 0) return i; }
               }
               return -1;
           }
 
-          function storySource(it, pad) {
+          function groupsOf(text) {
+              const found = [];
+              GROUP.lastIndex = 0;
+              for (const m of text.matchAll(GROUP)) {
+                  const storiesOpen = m.index + m[0].length - 1;
+                  const storiesClose = scanBalanced(text, storiesOpen, '[', ']');
+                  const groupOpen = text.lastIndexOf('{', m.index);
+                  const groupClose = groupOpen >= 0 ? scanBalanced(text, groupOpen, '{', '}') : -1;
+                  if (storiesClose < 0 || groupOpen < 0 || groupClose < 0) return null;
+                  found.push({ label: m[1], long: m[2], groupOpen, groupClose, storiesOpen, storiesClose });
+              }
+              return found;
+          }
+
+          function splitStories(text) {
+              const out = [];
+              let i = 0;
+              while (i < text.length) {
+                  if (text[i] === '{') {
+                      const end = scanBalanced(text, i, '{', '}');
+                      if (end < 0) return null;
+                      out.push(text.slice(i, end + 1));
+                      i = end + 1;
+                  } else i++;
+              }
+              return out;
+          }
+
+          function reindent(block, base) {
+              const lines = block.trim().split('\n');
+              const rest = lines.slice(1);
+              const indents = rest.filter((l) => l.trim()).map((l) => l.match(/^ */)[0].length);
+              const min = indents.length ? Math.min(...indents) : 0;
+              const out = [' '.repeat(base) + lines[0].trim()];
+              for (const line of rest) {
+                  if (!line.trim()) { out.push(''); continue; }
+                  const extra = Math.max(0, line.match(/^ */)[0].length - min);
+                  out.push(' '.repeat(base + extra) + line.trim());
+              }
+              return out.join('\n');
+          }
+
+          function storySource(it) {
               const lines = [
                   `id: ${JSON.stringify(it.id)}`,
                   `date: ${JSON.stringify(dayLabel(it.date))}`,
@@ -151,57 +194,102 @@ jobs:
               ];
               if (it.note) lines.push(`note: ${JSON.stringify(it.note)}`);
               const sources = it.sources.map((s) => `{ label: ${JSON.stringify(s.label)}, href: ${JSON.stringify(s.href)} }`);
-              lines.push(`sources: [\n${pad}  ${sources.join(`,\n${pad}  `)}\n${pad}]`);
-              return `{\n${lines.map((l) => pad + l).join(',\n')}\n${pad.slice(2)}}`;
+              lines.push('sources: [\n          ' + sources.join(',\n          ') + '\n        ]');
+              return '{\n' + lines.map((l) => '        ' + l).join(',\n') + '\n      }';
+          }
+
+          function groupBlock(label, longName, stories) {
+              return '  {\n    short: ' + JSON.stringify(label) + ',\n    long: ' + JSON.stringify(longName) + ',\n    stories: [\n' + stories.join(',\n') + '\n    ]\n  }';
           }
 
           const fresh = items.filter((it) => !src.includes(JSON.stringify(it.headline)));
-          let out = src;
-          if (fresh.length) {
-              const groups = [...src.matchAll(/short: "([^"]+)",\n\s*long: "([^"]+)",\n\s*stories: \[/g)].map((m) => ({
-                  label: m[1],
-                  open: m.index + m[0].length - 1,
-              }));
-              for (const g of groups) g.close = arrayEnd(src, g.open);
-              if (!groups.length || groups.some((g) => g.close < 0)) stop('could not find the day groups inside app.js, so nothing was changed.');
+          const byDate = new Map();
+          for (const it of fresh) {
+              if (!byDate.has(it.date)) byDate.set(it.date, []);
+              byDate.get(it.date).push(it);
+          }
 
+          let out = src;
+          let repaired = false;
+          let added = 0;
+
+          const groups = groupsOf(src);
+          if (!groups || !groups.length) stop('could not find the day groups inside app.js, so nothing was changed.');
+
+          const labelCount = new Map();
+          for (const g of groups) labelCount.set(g.label, (labelCount.get(g.label) || 0) + 1);
+          const duplicated = [...labelCount.entries()].filter(([, n]) => n > 1).map(([label]) => label);
+
+          if (duplicated.length) {
+              const daysOpen = src.indexOf('[', src.indexOf('var days = '));
+              const daysClose = scanBalanced(src, daysOpen, '[', ']');
+              if (daysOpen < 0 || daysClose < 0) stop('could not find the day list in app.js, so nothing was changed.');
+              const inside = groups.filter((g) => g.groupOpen > daysOpen && g.groupClose < daysClose);
+              const order = [];
+              const merged = new Map();
+              for (const g of inside) {
+                  const stories = splitStories(src.slice(g.storiesOpen + 1, g.storiesClose));
+                  if (!stories) stop('could not read the stories of one day group, so nothing was changed.');
+                  if (!merged.has(g.label)) { merged.set(g.label, { long: g.long, stories: [] }); order.push(g.label); }
+                  merged.get(g.label).stories.push(...stories.map((s) => reindent(s, 6)));
+              }
+              const bodyText = order.map((label) => groupBlock(label, merged.get(label).long, merged.get(label).stories)).join(',\n');
+              out = src.slice(0, daysOpen) + '[\n' + bodyText + '\n]' + src.slice(daysClose + 1);
+              repaired = true;
+          } else if (fresh.length) {
+              const daysOpen = src.indexOf('[', src.indexOf('var days = '));
               const edits = [];
-              for (const it of fresh) {
-                  const label = short(it.date);
+              for (const [date, list] of byDate) {
+                  const label = short(date);
                   const group = groups.find((g) => g.label === label);
+                  const stories = list.map((it) => reindent(storySource(it), 6));
                   if (group) {
-                      let at = group.close - 1;
+                      let at = group.storiesClose - 1;
                       while (/\s/.test(src[at])) at--;
-                      edits.push({ at: at + 1, text: `,\n      ${storySource(it, '        ')}` });
+                      edits.push({ at: at + 1, text: ',\n' + stories.join(',\n') });
                   } else {
-                      const daysOpen = src.indexOf('[', src.indexOf('var days = '));
-                      const block = `\n  {\n    short: ${JSON.stringify(label)},\n    long: ${JSON.stringify(long(it.date))},\n    stories: [\n      ${storySource(it, '        ')}\n    ]\n  },`;
-                      edits.push({ at: daysOpen + 1, text: block });
+                      edits.push({ at: daysOpen + 1, text: '\n' + groupBlock(label, long(date), stories) + ',' });
                   }
               }
               for (const edit of edits.sort((a, b) => b.at - a.at)) {
                   out = out.slice(0, edit.at) + edit.text + out.slice(edit.at);
               }
+              added = fresh.length;
           }
 
           const headerBefore = out.match(HEADER)[0];
           const closingBefore = out.match(CLOSING)[0];
-          out = out.replace(HEADER, `stories, checked ${checkedShort}`);
-          out = out.replace(CLOSING, `Checked ${checkedLong}.`);
-          const changed = out.match(HEADER)[0] !== headerBefore || out.match(CLOSING)[0] !== closingBefore;
+          out = out.replace(HEADER, 'stories, checked ' + checkedShort);
+          out = out.replace(CLOSING, 'Checked ' + checkedLong + '.');
+          const dateChanged = out.match(HEADER)[0] !== headerBefore || out.match(CLOSING)[0] !== closingBefore;
 
-          if (!out.includes(`stories, checked ${checkedShort}`)) stop('the header line could not be written, so nothing was saved.');
-          if (!out.includes(`Checked ${checkedLong}.`)) stop('the closing line could not be written, so nothing was saved.');
+          if (!out.includes('stories, checked ' + checkedShort)) stop('the header line could not be written, so nothing was saved.');
+          if (!out.includes('Checked ' + checkedLong + '.')) stop('the closing line could not be written, so nothing was saved.');
 
-          console.log('ADDED=' + fresh.length);
+          const afterGroups = groupsOf(out);
+          if (!afterGroups) stop('the edited file could not be read back, so nothing was saved.');
+          const afterLabels = new Map();
+          for (const g of afterGroups) afterLabels.set(g.label, (afterLabels.get(g.label) || 0) + 1);
+          const stillDuplicated = [...afterLabels.entries()].filter(([, n]) => n > 1).map(([label]) => label);
+          if (stillDuplicated.length) stop('the result would carry two day tabs with the same label (' + stillDuplicated.join(', ') + '), so nothing was saved.');
+
+          for (const it of fresh) {
+              if (!out.includes(JSON.stringify(it.headline))) stop('an item did not land in the file, so nothing was saved.');
+          }
+
+          const changed = repaired || dateChanged;
+
+          console.log('ADDED=' + added);
           console.log('CHANGED=' + (changed ? 1 : 0));
+          console.log('REPAIRED=' + (repaired ? 1 : 0));
           console.log('CHECKED=' + checked);
-          if (fresh.length === 0 && !changed) {
+          if (repaired) console.log('  ~ merged day tabs that shared a label: ' + duplicated.join(', '));
+          if (!added && !changed) {
               console.log('Every item in this issue is already on the page, and the checked date is unchanged.');
               process.exit(0);
           }
-          fresh.forEach((it) => console.log(`  + ${it.date} ${short(it.date)} ${it.mark} ${it.headline}`));
-          if (changed) console.log(`  ~ header and closing line now read ${checkedShort} / ${checkedLong}`);
+          for (const it of fresh) console.log('  + ' + it.date + ' ' + short(it.date) + ' ' + it.mark + ' ' + it.headline);
+          if (dateChanged) console.log('  ~ header and closing line now read ' + checkedShort + ' / ' + checkedLong);
 
           writeFileSync(appPath, out);
           NODE
@@ -224,12 +312,17 @@ jobs:
             exit 0
           fi
 
-          if [ "$ADDED" = "0" ]; then
-            TITLE="$CHECKED: checked date only, no new items"
-            MESSAGE="$CHECKED: date line only, no new items from issue #$ISSUE"
-          else
+          REPAIRED=$(sed -n 's/^REPAIRED=//p' "$RUNNER_TEMP/out.txt")
+
+          if [ "$ADDED" != "0" ]; then
             TITLE="$CHECKED: $ADDED new verified item(s)"
             MESSAGE="$CHECKED: $ADDED verified item(s) from issue #$ISSUE"
+          elif [ "$REPAIRED" = "1" ]; then
+            TITLE="$CHECKED: day tabs merged, no new items"
+            MESSAGE="$CHECKED: merged day tabs that shared a label, from issue #$ISSUE"
+          else
+            TITLE="$CHECKED: checked date only, no new items"
+            MESSAGE="$CHECKED: date line only, no new items from issue #$ISSUE"
           fi
 
           BRANCH="news-$CHECKED-issue-$ISSUE"
@@ -244,19 +337,37 @@ jobs:
             git push -q origin "HEAD:refs/heads/$BRANCH"
           fi
 
-          if ! PR=$(gh api -X POST "repos/$REPO/pulls" \
+          find_pr() { gh api "repos/$REPO/pulls?state=all&head=$GITHUB_REPOSITORY_OWNER:$BRANCH" --jq '.[0].html_url // empty' 2>/dev/null || true; }
+
+          PR=$(find_pr)
+          if [ -n "$PR" ]; then
+            echo "A pull request already exists for $BRANCH: $PR"
+          elif OUT=$(gh api -X POST "repos/$REPO/pulls" \
             -f title="$TITLE" \
             -f head="$BRANCH" -f base=main \
             -f body="Built from issue #$ISSUE. Merging this changes the live page." \
             --jq .html_url 2>&1); then
-            HINT=""
-          case "$PR" in
-            *"not accessible by integration"*|*"Resource not accessible"*)
-              HINT=" That refusal is a repository setting, not the workflow: open Settings, then Actions, then General, then Workflow permissions, and tick Allow GitHub Actions to create and approve pull requests. Then re-run this job. The branch is already pushed, so a re-run only opens the pull request." ;;
-          esac
-            say "The branch $BRANCH is pushed, but GitHub refused to open the pull request. It said: $PR$HINT"
-            echo "$PR"
-            exit 1
+            PR="$OUT"
+          else
+            case "$OUT" in
+              *"already exists"*) PR=$(find_pr) ;;
+            esac
+            if [ -z "$PR" ]; then
+              HINT=""
+              case "$OUT" in
+                *"not accessible by integration"*|*"Resource not accessible"*)
+                  HINT=" That refusal is a repository setting, not the workflow: open Settings, then Actions, then General, then Workflow permissions, and tick Allow GitHub Actions to create and approve pull requests. Then re-run this job. The branch is already pushed, so a re-run only opens the pull request." ;;
+              esac
+              say "The branch $BRANCH is pushed, but GitHub refused to open the pull request. It said: $OUT$HINT"
+              echo "$OUT"
+              exit 1
+            fi
+          fi
+
+          if [ "$(gh api "repos/$REPO/issues/$ISSUE" --jq .state)" != "open" ]; then
+            echo "Issue #$ISSUE is already closed, so there is nothing to report back."
+            echo "pull request: $PR"
+            exit 0
           fi
 
           say "Pull request opened: $PR
