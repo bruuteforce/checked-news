@@ -14291,6 +14291,80 @@ var MARKS = {
 };
 var days = [
   {
+    short: "Fri 25",
+    long: "Friday 25 December",
+    stories: [
+      {
+        id: "a-crowd-crush-at-a-christmas-charity-event-in-nigeria-killed",
+        date: "25 Dec",
+        mark: "two",
+        headline: "A crowd crush at a Christmas charity event in Nigeria killed at least 19 people",
+        line: "The crush happened at the City Boy Movement secretariat in Calabar, the capital of Cross River state, on Friday, as crowds gathered expecting a rice distribution. Police spokesman Sunday Akata said 19 people died, 15 of them women and four men including a child, and 12 were injured. He said word of a rice handout had spread but no rice was being distributed. Amnesty International Nigeria called for an investigation, saying more than 180 people have died at rice-sharing stampedes since May 2023.",
+        sources: [
+          { label: "AP", href: "https://apnews.com/article/nigeria-stampede-christmas-charity-68c1070deab91b557bd06b8da8a0c24f" },
+          { label: "Al Jazeera", href: "https://www.aljazeera.com/news/2026/12/25/stampede-at-nigeria-christmas-charity-event-kills-19" }
+        ]
+      },
+      {
+        id: "russia-fired-missiles-at-kyiv-about-an-hour-after-the-christ",
+        date: "25 Dec",
+        mark: "two",
+        headline: "Russia fired missiles at Kyiv about an hour after the Christmas ceasefire expired",
+        line: "The 48-hour truce ended at 23:01 Kyiv time on Friday with no major strikes reported during it, though both sides accused each other of violations. Russia rejected Ukrainian and European calls to extend it. Explosions were heard in Kyiv just after midnight; the mayor said an infrastructure facility was hit, and the city's military administration said a five-storey building was damaged in the Desnyanskyi district. Ukrainian officials said Russian attacks on Friday killed two people and wounded eight.",
+        sources: [
+          { label: "BBC", href: "https://www.bbc.com/news/articles/cqlyyvv34eydo" },
+          { label: "The Guardian", href: "https://www.theguardian.com/world/2026/dec/25/russian-attacks-ukraine-christmas-truce-violations" }
+        ]
+      },
+      {
+        id: "iran-designated-the-royal-australian-navy-a-terrorist-organi",
+        date: "25 Dec",
+        mark: "primary",
+        headline: "Iran designated the Royal Australian Navy a terrorist organisation",
+        line: "Iran's foreign ministry announced the designation on Friday as a reciprocal measure, citing a 2019 law that requires countermeasures against countries that comply with or support the US designation of the Revolutionary Guard Corps as a terrorist organisation. Australia listed the IRGC as a terrorist entity in November 2025, citing intelligence that it planned attacks on the Jewish community. The ministry said Australia would bear all consequences of its decision.",
+        sources: [
+          { label: "Iran Ministry of Foreign Affairs", href: "https://en.mfa.ir/portal/newsview/799965" },
+          { label: "Arab News, with Reuters", href: "https://www.arabnews.com/middle-east/iran-designates-the-australian-navy-as-a-terrorist-organization-3017753" }
+        ]
+      },
+      {
+        id: "japan-s-defence-minister-admitted-communication-failures-ove",
+        date: "25 Dec",
+        mark: "two",
+        headline: "Japan's defence minister admitted communication failures over a soldier's death",
+        line: "Shinjiro Koizumi said on Friday that he had failed to communicate with top officials about the September death of a Ground Self-Defence Force officer during an unofficial training session, and that he bore ultimate responsibility. A special inspection he ordered found he did not actively seek information and that reports to him left out important details; internal emails had described the activity as a martial arts event. Five people, including four soldiers, were arrested last week.",
+        sources: [
+          { label: "AP", href: "https://apnews.com/article/japan-army-assault-death-defense-koizumi-847c171aa2a96fb5233bd0955cd20d0e" },
+          { label: "The Japan Times", href: "https://www.japantimes.co.jp/news/2026/12/25/japan/politics/koizumi-gsdf-death-reporting/" }
+        ]
+      },
+      {
+        id: "sudan-s-army-and-the-rsf-fought-near-the-ethiopian-border-an",
+        date: "25 Dec",
+        mark: "two",
+        headline: "Sudan's army and the RSF fought near the Ethiopian border, and Sudan shut the crossing",
+        line: "The Sudanese army said on Friday that it was fighting RSF fighters who crossed from Ethiopia at dawn, and that it had destroyed vehicles and killed or wounded dozens of them. Both sides claimed victory at the Al-Qallabat crossing, which Sudan closed. The governor of Gedaref accused Ethiopia of taking part in the attack; Ethiopia's prime minister had said a day earlier that no attacks on Sudan would be launched from its territory.",
+        note: "Reuters said it could not independently confirm the battlefield accounts, which come from the two sides.",
+        sources: [
+          { label: "Reuters", href: "https://www.devdiscourse.com/article/international/4025928-reuters-world-news-summary" },
+          { label: "Anadolu Agency", href: "https://www.aa.com.tr/en/africa/sudanese-army-reports-clashes-with-rsf-fighters-allegedly-crossing-border-from-ethiopia/4170954" }
+        ]
+      },
+      {
+        id: "an-iran-backed-iraqi-militia-said-it-attacked-a-us-base-in-k",
+        date: "25 Dec",
+        mark: "caveat",
+        headline: "An Iran-backed Iraqi militia said it attacked a US base in Kuwait",
+        line: "Kataib Hezbollah said on its Telegram channel on Friday that it targeted a US base in Kuwait on Thursday, in what it called a response to recent American aggression against Iraq. Kuwait's foreign ministry said drone attacks on the country had been launched from Iraqi territory by armed groups and militias, and its air defences said they responded to hostile drones.",
+        note: "The attack is the militia's own claim. There was no immediate confirmation from the United States or Kuwait that a base was hit, and no casualty report from either government.",
+        sources: [
+          { label: "AP", href: "https://apnews.com/article/christmas-mideast-gaza-25-december-2026-3fca42eebe76f34017d905e028e1c84a" },
+          { label: "Anadolu Agency", href: "https://aa.com.tr/en/middle-east/iraq-s-kataib-hezbollah-claims-thursday-attack-on-us-base-in-kuwait/4171390" }
+        ]
+      }
+    ]
+  },
+  {
     short: "Thu 24",
     long: "Thursday 24 December",
     stories: [
@@ -14382,6 +14456,17 @@ var days = [
           { label: "AP", href: "https://apnews.com/article/congo-flooding-kinshasa-91d8e043e8760a68902b659ddaf03b6e" },
           { label: "BBC", href: "https://www.bbc.com/news/articles/cmx22n1ekdz3o" },
           { label: "Reuters", href: "https://www.devdiscourse.com/article/international/4025822-reuters-world-news-summary" }
+        ]
+      },
+      {
+        id: "a-dutch-court-banned-the-sale-of-meta-s-smart-glasses-in-the",
+        date: "24 Dec",
+        mark: "primary",
+        headline: "A Dutch court banned the sale of Meta's smart glasses in the Netherlands",
+        line: "The preliminary relief judge at the Amsterdam court ruled on Thursday that selling the camera-equipped glasses in the Netherlands is unlawful, and also barred Meta from processing and using recordings of people in the country to train AI models. The cases were brought by the foundations Offlimits and Firewall and the consumer association Consumentenbond against Meta and Luxottica. Meta must comply from 18 January 2027 or pay 100,000 euros a day, up to 10 million.",
+        sources: [
+          { label: "Rechtspraak, Netherlands judiciary", href: "https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-amsterdam/nieuws/2026/12/verkoop-meta-bril-in-nederland-verboden" },
+          { label: "AP", href: "https://apnews.com/article/netherlands-meta-glasses-ban-18dbbeb3bfd5f4401945d70ae9c43b5f" }
         ]
       }
     ]
@@ -14685,7 +14770,7 @@ function App() {
       Header,
       {
         title: "A news page you can check",
-        fact: `${total} stories, checked Fri 25`,
+        fact: `${total} stories, checked Sat 26`,
         intro: "Every item here traces to a primary document, or to two independent outlets that agree. Each one carries the mark for which, and the links to see for yourself."
       }
     ),
@@ -14729,7 +14814,7 @@ function App() {
       ] })
     ] }),
     /* @__PURE__ */ jsx(Group, { label: "Left out", heading: true, children: /* @__PURE__ */ jsx(Callout, { title: "Two claims dropped", tone: "note", children: "The IRGC saying four oil tankers hit mines in the Strait of Hormuz: one side's claim, with no independent confirmation. And harassment allegations against Cockroach party volunteers: one outlet only." }) }),
-    /* @__PURE__ */ jsx(Closing, { children: "Checked Friday 25 December 2026. No item here is an outlet's unsourced claim; any that rest on a single account are marked so." })
+    /* @__PURE__ */ jsx(Closing, { children: "Checked Saturday 26 December 2026. No item here is an outlet's unsourced claim; any that rest on a single account are marked so." })
   ] });
 }
 
