@@ -14291,6 +14291,70 @@ var MARKS = {
 };
 var days = [
   {
+    short: "Sat 26",
+    long: "Saturday 26 December",
+    stories: [
+      {
+        id: "israel-struck-hezbollah-s-chief-of-staff-near-beirut-and-his",
+        date: "26 Dec",
+        mark: "caveat",
+        headline: "Israel struck Hezbollah's chief of staff near Beirut, and his fate was unclear",
+        line: "The Israeli military said it struck Bilal Abu Issa, Hezbollah's chief of staff, at a hideout in the Mount Lebanon area on Saturday, in what it called an operation to remove an immediate threat. It was the closest Israeli strike to Beirut in months. Lebanon's state news agency said an apartment building in Dohet al-Hoss was hit, and there was no immediate word on casualties. Hezbollah had not commented.",
+        note: "Whether Abu Issa was killed is not confirmed. Israel's military said he was the target, Israeli media reported that it believes he was likely killed, and Hezbollah had made no statement.",
+        sources: [
+          { label: "IDF", href: "https://www.idf.il/en/mini-sites/idf-press-releases-israel-at-war/december-26-pr/hezbollahs-chief-of-staff-bilal-abu-issa-struck-in-the-mount-lebanon-area/" },
+          { label: "BBC", href: "https://www.bbc.com/news/articles/cw5yy4l24873o" },
+          { label: "AP", href: "https://apnews.com/article/israel-strike-hezbollah-6258d868814cc80d84033723ce013083" }
+        ]
+      },
+      {
+        id: "israel-killed-the-head-of-hamas-s-west-bank-operations-in-a-",
+        date: "26 Dec",
+        mark: "two",
+        headline: "Israel killed the head of Hamas's West Bank operations in a strike near Gaza City",
+        line: "The Israeli military and Shin Bet said in a joint statement that they had eliminated Shakib al-Awiwi, also known as Abu Shaaban, who they said ran Hamas's West Bank headquarters from Gaza. Palestinian medical sources said he was killed in an air strike in Gaza City on Saturday evening. Hamas confirmed his death. Gaza emergency services said 11 people were killed by Israeli strikes on Saturday.",
+        sources: [
+          { label: "IDF", href: "https://www.idf.il/en/mini-sites/idf-press-releases-israel-at-war/december-26-pr/eliminated-head-of-hamas-judea-samaria-headquarters-shakeeb-owewi/" },
+          { label: "BBC", href: "https://www.bbc.com/news/articles/cw5yy4l24873o" },
+          { label: "The Times of Israel", href: "https://www.timesofisrael.com/liveblog_entry/hamas-confirms-head-of-its-west-bank-terror-efforts-killed-in-israeli-strike-in-gaza/" }
+        ]
+      },
+      {
+        id: "us-regulators-rerouted-south-florida-flights-over-unspecifie",
+        date: "26 Dec",
+        mark: "two",
+        headline: "US regulators rerouted South Florida flights over unspecified special operations",
+        line: "The Federal Aviation Administration sent South Florida-bound flights around a stretch of airspace through Saturday evening, citing unspecified \"special operations\" and putting the chance of an extension at moderate. The move came as media reports said a US Navy ship carrying helicopters had been seen off Cuba's coast, and as Trump weighed military action against the island, which he said on Thursday he would decide on within weeks.",
+        sources: [
+          { label: "Anadolu Agency", href: "https://aa.com.tr/en/americas/faa-reroutes-south-florida-flights-amid-mounting-us-cuba-tensions/4171466" },
+          { label: "The Standard, with Reuters", href: "https://www.thestandard.com.hk/world/article/352383/FAA-reroutes-Florida-flights-as-US-warship-nears-Cuba" }
+        ]
+      },
+      {
+        id: "south-korea-began-work-on-a-nuclear-powered-submarine-with-i",
+        date: "26 Dec",
+        mark: "two",
+        headline: "South Korea began work on a nuclear-powered submarine, with its fuel still unresolved",
+        line: "President Lee Jae Myung said on Saturday that his government had set a budget to develop a detailed blueprint for the country's first nuclear-powered submarine, and that Seoul has the technology to build it. How to obtain enriched uranium from the United States for the reactor is still being negotiated, he said. Under an agreement between the two leaders, Washington has allowed South Korea to use nuclear material for submarine construction.",
+        sources: [
+          { label: "AP", href: "https://apnews.com/article/south-korea-us-nuclear-submarine-fuel-8c655e7685e10b8299443a1d6c42287e" },
+          { label: "Yonhap", href: "https://en.yna.co.kr/view/AEN20261226001400315" }
+        ]
+      },
+      {
+        id: "congo-s-ebola-outbreak-passed-7-000-deaths-the-second-deadli",
+        date: "26 Dec",
+        mark: "two",
+        headline: "Congo's Ebola outbreak passed 7,000 deaths, the second deadliest on record",
+        line: "Congo's health ministry reported 7,021 deaths from 13,946 confirmed cases, with 3,921 people recovered, in the country's fastest-growing Ebola outbreak. The rare Bundibugyo virus has no approved vaccine or specific treatment, though trials are under way. More than 130 attacks on health facilities have been recorded since the outbreak was declared in May, and four of the eight affected provinces are engulfed in fighting.",
+        sources: [
+          { label: "NBC News, with AP", href: "https://www.nbcnews.com/world/africa/congos-fastest-growing-ebola-outbreak-tops-7000-deaths-rcna616463" },
+          { label: "Al Jazeera", href: "https://www.aljazeera.com/news/2026/12/26/ebola-death-toll-surpasses-7000-in-dr-congo" }
+        ]
+      }
+    ]
+  },
+  {
     short: "Fri 25",
     long: "Friday 25 December",
     stories: [
@@ -14360,6 +14424,17 @@ var days = [
         sources: [
           { label: "AP", href: "https://apnews.com/article/christmas-mideast-gaza-25-december-2026-3fca42eebe76f34017d905e028e1c84a" },
           { label: "Anadolu Agency", href: "https://aa.com.tr/en/middle-east/iraq-s-kataib-hezbollah-claims-thursday-attack-on-us-base-in-kuwait/4171390" }
+        ]
+      },
+      {
+        id: "pakistan-stopped-al-jazeera-from-operating-in-the-country-an",
+        date: "25 Dec",
+        mark: "two",
+        headline: "Pakistan stopped Al Jazeera from operating in the country and shut its Islamabad bureau",
+        line: "Pakistan's government said on Friday that Al Jazeera could no longer operate its Islamabad office without meeting regulatory requirements, after a dispute over the network's coverage of a militant attack that killed eight hostages. Al Jazeera condemned the closure as a serious escalation that undermines press freedom and called for it to be reversed, saying its broadcasts and website had been disrupted in Pakistan since 5 December.",
+        sources: [
+          { label: "AP", href: "https://apnews.com/article/pakistan-al-jazeera-permit-attack-coverage-islamabad-a431eee64d0350a861c3c2539b44e818" },
+          { label: "BBC", href: "https://www.bbc.com/news/articles/cqz00rxr929lo" }
         ]
       }
     ]
@@ -14770,7 +14845,7 @@ function App() {
       Header,
       {
         title: "A news page you can check",
-        fact: `${total} stories, checked Sat 26`,
+        fact: `${total} stories, checked Sun 27`,
         intro: "Every item here traces to a primary document, or to two independent outlets that agree. Each one carries the mark for which, and the links to see for yourself."
       }
     ),
@@ -14814,7 +14889,7 @@ function App() {
       ] })
     ] }),
     /* @__PURE__ */ jsx(Group, { label: "Left out", heading: true, children: /* @__PURE__ */ jsx(Callout, { title: "Two claims dropped", tone: "note", children: "The IRGC saying four oil tankers hit mines in the Strait of Hormuz: one side's claim, with no independent confirmation. And harassment allegations against Cockroach party volunteers: one outlet only." }) }),
-    /* @__PURE__ */ jsx(Closing, { children: "Checked Saturday 26 December 2026. No item here is an outlet's unsourced claim; any that rest on a single account are marked so." })
+    /* @__PURE__ */ jsx(Closing, { children: "Checked Sunday 27 December 2026. No item here is an outlet's unsourced claim; any that rest on a single account are marked so." })
   ] });
 }
 
