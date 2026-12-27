@@ -10,6 +10,9 @@
 </head>
 <body>
 <div id="root"></div>
-<script type="module" src="./app.js"></script>
+<script type="module">
+const s = document.createElement('script');
+s.type = 'module';
+s.src = './app.js?v=' + Math.floor(Date.now() /3600000); document.body.appendChild(s); </script>
 </body>
 </html>
