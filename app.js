@@ -14291,6 +14291,56 @@ var MARKS = {
 };
 var days = [
   {
+    short: "Sun 27",
+    long: "Sunday 27 December",
+    stories: [
+      {
+        id: "serbia-s-student-backed-candidate-radomir-saicic-won-the-pre",
+        date: "27 Dec",
+        mark: "primary",
+        headline: "Serbia's student-backed candidate Radomir Saicic won the presidential election outright",
+        line: "With 2,456 of 8,307 polling stations counted, the Republic Electoral Commission had Saicic, a 65-year-old chemistry professor, on 81.81%, Ivica Dacic on 10.24% and Bogoljub Karic on 4.87%. The Student List put his share at 86.6% and the pollster CRTA at 83.7%, with turnout of 33.2%. The vote replaced Aleksandar Vucic, who resigned the presidency to stand in October's parliamentary election, which the student movement won.",
+        sources: [
+          { label: "Republic Electoral Commission, via srbija.gov.rs", href: "https://www.srbija.gov.rs/vest/en/292578/saicic-wins-majority-of-votes-from-2456-polling-stations-processed.php" },
+          { label: "BBC", href: "https://www.bbc.com/news/articles/cw2447qzr0vro" }
+        ]
+      },
+      {
+        id: "hezbollah-confirmed-that-israel-killed-its-chief-of-staff-ne",
+        date: "27 Dec",
+        mark: "two",
+        headline: "Hezbollah confirmed that Israel killed its chief of staff near Beirut",
+        line: "Hezbollah said on Sunday that Bilal Abu Issa, its chief of staff, was killed in an Israeli strike on the Dawhat al-Hoss area of Mount Lebanon the day before, describing him as martyred in a blatant Israeli aggression. Israel's military said it struck him at a hideout to remove an immediate threat. Abu Issa, born Mohammad Ali Sharaf in 1971, took command of Hezbollah's military in 2025. He had been second to secretary-general Naim Qassem.",
+        sources: [
+          { label: "Al Jazeera", href: "https://www.aljazeera.com/news/2026/12/27/israel-kills-hezbollah-commander-lebanon-protests-suspended-what-we-know" },
+          { label: "BBC", href: "https://www.bbc.com/news/articles/cw5yy4l24873o" }
+        ]
+      },
+      {
+        id: "the-houthis-claimed-four-attacks-on-saudi-power-stations-jed",
+        date: "27 Dec",
+        mark: "two",
+        headline: "The Houthis claimed four attacks on Saudi power stations, Jeddah port and a military base",
+        line: "The group said on Sunday it had struck Power Station No. 8 in Riyadh again, a second unspecified sensitive target in the capital, four sites at Jeddah port including a power station, a warehouse and an oil tank, and the headquarters of the 18th Brigade in Jazan. It said the attacks answered Saudi air strikes in Yemen. The Saudi-led coalition said the Houthis hit an electrical transformer at a Jeddah transmission station and vowed to respond firmly.",
+        sources: [
+          { label: "Anadolu Agency", href: "https://aa.com.tr/en/middle-east/houthis-claim-4-attacks-on-vital-facilities-military-sites-in-saudi-arabia/4172774" },
+          { label: "Xinhua", href: "https://english.news.cn/20261228/0c0f1411f5c143c585d6ea33c6cca503/c.html" }
+        ]
+      },
+      {
+        id: "data-breaches-in-japan-may-have-exposed-630-million-records-",
+        date: "27 Dec",
+        mark: "two",
+        headline: "Data breaches in Japan may have exposed 630 million records in 2026, a survey found",
+        line: "The cybersecurity firm Macnica counted 642 publicly reported incidents of confirmed or suspected data leaks from unauthorised access between January and 14 December, affecting 637.92 million records, about 19 times the roughly 33 million of 2025. Victims ranged from large IT and financial firms to small businesses and local governments. Many of the attacks are believed to have used artificial intelligence to find vulnerabilities.",
+        sources: [
+          { label: "Kyodo News", href: "https://english.kyodonews.net/articles/-/95715" },
+          { label: "TMC Insight", href: "https://insight.tmcnet.com/insight/japan-data-breaches-may-have-exposed-638-million-records-7e8c41" }
+        ]
+      }
+    ]
+  },
+  {
     short: "Sat 26",
     long: "Saturday 26 December",
     stories: [
@@ -14350,6 +14400,30 @@ var days = [
         sources: [
           { label: "NBC News, with AP", href: "https://www.nbcnews.com/world/africa/congos-fastest-growing-ebola-outbreak-tops-7000-deaths-rcna616463" },
           { label: "Al Jazeera", href: "https://www.aljazeera.com/news/2026/12/26/ebola-death-toll-surpasses-7000-in-dr-congo" }
+        ]
+      },
+      {
+        id: "a-strike-on-a-school-sheltering-displaced-families-in-taiz-k",
+        date: "26 Dec",
+        mark: "caveat",
+        headline: "A strike on a school sheltering displaced families in Taiz killed seven people",
+        line: "The strike hit the Saynah educational compound in the southwestern Yemeni city on Saturday, killing seven people and wounding 60, according to the Yemeni government army, whose spokesman accused the Houthis of carrying it out. A Houthi military official, speaking anonymously, denied responsibility and blamed Saudi aircraft.",
+        note: "Who fired is disputed and neither account has been independently verified. The casualty figures come from the government army's statement, and no independent count was available.",
+        sources: [
+          { label: "Xinhua", href: "https://english.news.cn/20261228/3d06d7d8e3c94223a11767c335702356/c.html" },
+          { label: "Anadolu Agency", href: "https://www.aa.com.tr/en/world/morning-briefing-dec-27-2026/4172144" }
+        ]
+      },
+      {
+        id: "north-korean-hackers-used-us-ai-tools-to-steal-more-than-400",
+        date: "26 Dec",
+        mark: "caveat",
+        headline: "North Korean hackers used US AI tools to steal more than $400 million in crypto, a report said",
+        line: "The Wall Street Journal reported that data from servers tied to an operation the FBI calls FaceStealer showed more than 1,400 victims and more than $400 million in stolen cryptocurrency. The hackers used ChatGPT, Gemini, Claude and Grok at nearly every stage, from writing malware to impersonating victims on video calls, alongside ordinary social engineering. Binance told the paper it knew of the breaches and had addressed them.",
+        note: "The figures and the details of the operation come from one newspaper's investigation. No agency has published its own account, and Binance gave no further detail.",
+        sources: [
+          { label: "TechCrunch", href: "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/" },
+          { label: "Anadolu Agency", href: "https://h.aa.com.tr/en/asia-pacific/north-korean-hackers-use-us-ai-tools-to-steal-over-400m-in-crypto-report/4171981" }
         ]
       }
     ]
@@ -14845,7 +14919,7 @@ function App() {
       Header,
       {
         title: "A news page you can check",
-        fact: `${total} stories, checked Sun 27`,
+        fact: `${total} stories, checked Mon 28`,
         intro: "Every item here traces to a primary document, or to two independent outlets that agree. Each one carries the mark for which, and the links to see for yourself."
       }
     ),
@@ -14889,7 +14963,7 @@ function App() {
       ] })
     ] }),
     /* @__PURE__ */ jsx(Group, { label: "Left out", heading: true, children: /* @__PURE__ */ jsx(Callout, { title: "Two claims dropped", tone: "note", children: "The IRGC saying four oil tankers hit mines in the Strait of Hormuz: one side's claim, with no independent confirmation. And harassment allegations against Cockroach party volunteers: one outlet only." }) }),
-    /* @__PURE__ */ jsx(Closing, { children: "Checked Sunday 27 December 2026. No item here is an outlet's unsourced claim; any that rest on a single account are marked so." })
+    /* @__PURE__ */ jsx(Closing, { children: "Checked Monday 28 December 2026. No item here is an outlet's unsourced claim; any that rest on a single account are marked so." })
   ] });
 }
 
