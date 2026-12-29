@@ -14291,6 +14291,96 @@ var MARKS = {
 };
 var days = [
   {
+    short: "Mon 28",
+    long: "Monday 28 December",
+    stories: [
+      {
+        id: "the-us-struck-havana-under-a-renewed-monroe-doctrine-and-cub",
+        date: "28 Dec",
+        mark: "two",
+        headline: "The US struck Havana under a \"renewed\" Monroe Doctrine, and Cuba cut diplomatic ties",
+        line: "Four F-35s hit a military facility and the naval shipyard in Havana's port before dawn; Trump said the strike destroyed the drone and missile programme he called a direct threat, and no US official has publicly shown it existed. Foreign Minister Bruno Rodriguez declared a rupture in relations, ordered US diplomats out, suspended deportation flights and called the attack \"limited but entirely unjustified\"; Cuba reported one person injured. Trump put the strike under \"our renewed and strengthened Monroe Doctrine\", said it covers \"not only Cuba, but other places\", gave Havana \"a short period of time\" to talk without setting a deadline, and warned retaliation would bring \"a crippling, devastating, and overwhelming attack\". It is the eighth country US forces have struck since January 2025, and four days earlier he told NBC: \"We don't know if they are making weapons or anything.\"",
+        sources: [
+          { label: "AP", href: "https://apnews.com/article/cuba-us-attack-31f06da8fbbb543007301cf1b18bf8d1" },
+          { label: "Washington Post", href: "https://www.washingtonpost.com/national-security/2026/12/28/live-updates-us-strikes-cuban-drone-missile-sites-trump-says/" },
+          { label: "Reuters, via CNA", href: "https://www.channelnewsasia.com/world/cuba-rejects-united-states-military-strikes-respond-6739606" },
+          { label: "Turkiye Today", href: "https://www.turkiyetoday.com/world/trump-frames-cuba-strike-as-western-hemisphere-doctrine-rubio-urges-new-leadership-3235448" }
+        ]
+      },
+      {
+        id: "after-the-gang-of-8-briefing-schumer-said-the-white-house-of",
+        date: "28 Dec",
+        mark: "two",
+        headline: "After the Gang of 8 briefing, Schumer said the White House offered no evidence of an imminent threat",
+        line: "Rubio briefed the senior congressional leaders and the intelligence committees on Monday afternoon. Schumer, after an hour-long call, said \"no one from the Trump Administration could point to a shred of any direct or imminent threat to the US or our interests\", and that they could not explain why Congress was not consulted; he and Jeffries called the strikes \"reckless military adventurism\". Warner, the incoming Senate intelligence chairman, said \"I have seen no intelligence indicating that Cuba posed an imminent threat to the United States\", and has commitments from the director of national intelligence and the CIA director to testify in a classified session next week. Democrats take the Senate majority in days and say they will move to restrain further action.",
+        sources: [
+          { label: "AP", href: "https://apnews.com/article/congress-cuba-democrats-push-back-da87cb60597ba79caf5ae149faf7d02a" },
+          { label: "Sen. Mark Warner", href: "https://www.warner.senate.gov/newsroom/press-releases/incoming-senate-intel-chairman-warner-statement-on-cuba-strikes/" },
+          { label: "Politico", href: "https://www.politico.com/live-updates/2026/12/28/congress/rubio-briefs-gang-of-8-01228813" }
+        ]
+      },
+      {
+        id: "oil-jumped-on-the-cuba-strike-then-settled-lower-as-traders-",
+        date: "28 Dec",
+        mark: "two",
+        headline: "Oil jumped on the Cuba strike, then settled lower as traders weighed a US-Iran opening",
+        line: "Brent and WTI rose after the strike before turning down, and Brent settled at $90.15 a barrel, about 0.7% lower, as investors weighed the chance of a diplomatic breakthrough with Iran and more attacks on oil assets in the Middle East. Analysts said Cuba's negligible domestic production meant the strike itself was unlikely to disturb global supply, and that Middle East risk remains the main driver of the price.",
+        sources: [
+          { label: "CNBC", href: "https://www.cnbc.com/2026/12/28/oil-futures-stabilize-after-spike-following-us-strike-on-cuba.html" },
+          { label: "Reuters, via The Business Times", href: "https://www.businesstimes.com.sg/companies-markets/oil-prices-settle-lower-shaking-us-strike-cuba" }
+        ]
+      },
+      {
+        id: "putin-said-a-russian-cruise-missile-entered-finland-by-accid",
+        date: "28 Dec",
+        mark: "two",
+        headline: "Putin said a Russian cruise missile entered Finland by accident and accepted Moscow's responsibility",
+        line: "Finland shot the missile down on 23 December, and its Border Guard identified it at the impact site in Pyhajarvi as a Russian Kh-101. Putin initiated a call with President Alexander Stubb on Monday and said the missile left its assigned route through a \"technical malfunction\", that Russia is investigating and will do everything to prevent a repeat, and that Moscow understands the responsibility and seriousness of the incident. Stubb demanded a full account, and Finland's investigation continues.",
+        sources: [
+          { label: "AP", href: "https://apnews.com/article/russia-finland-putin-missile-0a3806f570d0c4b0e739ba77d751c082" },
+          { label: "BBC", href: "https://www.bbc.com/news/articles/c9m223jg817po" },
+          { label: "Washington Post", href: "https://www.washingtonpost.com/world/2026/12/28/putin-tells-finlands-president-malfunction-sent-missile-into-finnish-territory/" }
+        ]
+      },
+      {
+        id: "saddam-haftar-was-sworn-in-to-command-eastern-libya-s-army-s",
+        date: "28 Dec",
+        mark: "two",
+        headline: "Saddam Haftar was sworn in to command eastern Libya's army, succeeding his father",
+        line: "Lieutenant General Saddam Haftar took the oath before the House of Representatives in Benghazi on Monday, after the parliament appointed him commander-in-chief of the Libyan National Army in place of Field Marshal Khalifa Haftar. The speaker, Al-Salheen Abdel-Nabi, called the post a national responsibility and pressed for a unified military. The transfer consolidates the family's hold on the east while Libya's political and military split continues.",
+        sources: [
+          { label: "Al Jazeera", href: "https://www.aljazeera.net/news/2026/12/28/%d8%b5%d8%af%d8%a7%d9%85-%d8%ad%d9%81%d8%aa%d8%b1-%d9%8a%d8%a4%d8%af%d9%8a-%d8%a7%d9%84%d9%8a%d9%85%d9%8a%d9%86-%d9%82%d8%a7%d8%a6%d8%af%d8%a7-%d8%b9%d8%a7%d9%85%d8%a7-%d9%84%d9%82%d9%88%d8%a7%d8%aa" },
+          { label: "AFP, via Arab News", href: "https://www.arabnews.com/middle-east/new-commander-in-chief-of-eastern-libyas-army-sworn-in-3018078" },
+          { label: "Libyan News Agency", href: "https://lana.gov.ly/post.php?id=373139&lang=ar" }
+        ]
+      },
+      {
+        id: "bangladesh-turned-sheikh-hasina-away-at-the-border-and-she-s",
+        date: "28 Dec",
+        mark: "two",
+        headline: "Bangladesh turned Sheikh Hasina away at the border, and she said she will try again",
+        line: "Hasina, 79, has lived in exile in India since the uprising that removed her in August 2024, and faces a death sentence in Bangladesh. On Monday she appeared at the Petrapole crossing in West Bengal, her first public appearance in more than two years, and was not allowed through: \"Why can I not be allowed to enter my own country?\" She said she would go back to New Delhi and announce a new date for her return. India said she had acted on her own, and that \"legitimate precautions\" were taken for her security, drawing a distinction between Bangladesh's extradition request and a voluntary return.",
+        sources: [
+          { label: "AP", href: "https://apnews.com/article/bangladesh-sheikh-hasina-return-india-0792fda17e9416a24e32b97669751553" },
+          { label: "Al Jazeera", href: "https://www.aljazeera.com/news/2026/12/28/sheikh-hasina-denied-entry-into-bangladesh-in-first-attempt-since-2024-exile" },
+          { label: "The Hindu", href: "https://www.thehindu.com/news/national/sheikh-hasina-returns-to-bangladesh-border-petrapole-december-28-2026/article71864186.ece" }
+        ]
+      },
+      {
+        id: "japan-hanged-two-men-including-the-killer-of-19-people-at-a-",
+        date: "28 Dec",
+        mark: "two",
+        headline: "Japan hanged two men, including the killer of 19 people at a care home in Sagamihara",
+        line: "Satoshi Uematsu, 36, was executed on Monday for the 2016 knife attack at the Yamayuri-en centre for people with disabilities near Tokyo, where 19 were killed and 26 injured, the deadliest mass attack in postwar Japan. The second man had been convicted of a murder during a robbery in 1992. Justice Minister Takashi Yamashita said Uematsu's crime was \"a grave crime that shook society\". Japan carries out executions by hanging and announces them only after they have happened.",
+        sources: [
+          { label: "AP", href: "https://apnews.com/article/japan-execution-uematsu-65c75528a514399b8cda1f1f2468a556" },
+          { label: "Kyodo News", href: "https://english.kyodonews.net/articles/-/95747" },
+          { label: "BBC", href: "https://www.bbc.com/news/articles/cv5yyewknr3go" }
+        ]
+      }
+    ]
+  },
+  {
     short: "Sun 27",
     long: "Sunday 27 December",
     stories: [
@@ -14919,7 +15009,7 @@ function App() {
       Header,
       {
         title: "A news page you can check",
-        fact: `${total} stories, checked Mon 28`,
+        fact: `${total} stories, checked Tue 29`,
         intro: "Every item here traces to a primary document, or to two independent outlets that agree. Each one carries the mark for which, and the links to see for yourself."
       }
     ),
@@ -14963,7 +15053,7 @@ function App() {
       ] })
     ] }),
     /* @__PURE__ */ jsx(Group, { label: "Left out", heading: true, children: /* @__PURE__ */ jsx(Callout, { title: "Two claims dropped", tone: "note", children: "The IRGC saying four oil tankers hit mines in the Strait of Hormuz: one side's claim, with no independent confirmation. And harassment allegations against Cockroach party volunteers: one outlet only." }) }),
-    /* @__PURE__ */ jsx(Closing, { children: "Checked Monday 28 December 2026. No item here is an outlet's unsourced claim; any that rest on a single account are marked so." })
+    /* @__PURE__ */ jsx(Closing, { children: "Checked Tuesday 29 December 2026. No item here is an outlet's unsourced claim; any that rest on a single account are marked so." })
   ] });
 }
 
