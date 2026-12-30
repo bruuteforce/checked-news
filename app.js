@@ -14291,6 +14291,94 @@ var MARKS = {
 };
 var days = [
   {
+    short: "Tue 29",
+    long: "Tuesday 29 December",
+    stories: [
+      {
+        id: "the-drone-photographs-behind-the-cuba-strike-drew-scepticism",
+        date: "29 Dec",
+        mark: "two",
+        headline: "The drone photographs behind the Cuba strike drew scepticism, and Havana denies any talks",
+        line: "Seven military technology researchers told NBC the images the administration published as evidence of the threat show crude drones with limited payloads; experts pointed to exposed wires, uneven seams and crudely attached commercial parts, and the Stimson Center's Kelly Grieco called the work \"much more improvised, hobbyist\". At least one appears to be a Chinese Skywalker X8, a foam hobbyist airframe sold online. Trump also said he had \"proof probably two months ago\", four days after telling NBC \"we don't know if they are making weapons or anything\". In Havana, Diaz-Canel told a rally that \"it is false that Cuba has sought dialogue with the US following the aggression\", and that Washington is trying to drag Americans into \"a new, unjustified war\".",
+        sources: [
+          { label: "NBC News", href: "https://www.nbcnews.com/tech/security/trump-photos-cuba-drone-administration-rcna616742" },
+          { label: "AP", href: "https://apnews.com/article/cuba-drones-military-pentagon-trump-73cf69a21ae3bad1cfb95375d74a3c40" },
+          { label: "Reuters", href: "https://www.reuters.com/3fec1b0a85a0/world/americas/us-prepared-cuba-retaliation-that-never-came-2026-12-28/" },
+          { label: "Bloomberg, via Business Standard", href: "https://www.business-standard.com/world-news/cuban-president-rejects-claims-of-us-talks-warns-of-being-dragged-into-war-126122900089_1.html" }
+        ]
+      },
+      {
+        id: "sudan-declared-ethiopia-an-aggressor-state-and-the-un-warned",
+        date: "29 Dec",
+        mark: "two",
+        headline: "Sudan declared Ethiopia an aggressor state, and the UN warned of a widening regional war",
+        line: "Sudan recalled its ambassador to Ethiopia for consultations on Sunday, and its Security and Defence Council said it had evidence that Ethiopia was allowing the Rapid Support Forces to launch cross-border attacks. Guterres called for an immediate end to hostilities and warned against the conflict widening; his humanitarian chief, Tom Fletcher, reported \"alarming\" accounts of civilian casualties and said more than 55,000 refugees and 150,000 displaced people already in Gedaref were at risk, with the response \"already stretched to breaking point\". The IOM counted 4,975 people fleeing Gallabat on Friday alone. Ethiopia denies backing the RSF, and its foreign ministry has called for a ceasefire.",
+        sources: [
+          { label: "UN Secretary-General", href: "https://press.un.org/en/2026/sgsm23423.doc.htm" },
+          { label: "BBC", href: "https://www.bbc.com/news/articles/cqkggny12j9ro" },
+          { label: "Radio Tamazuj", href: "https://www.radiotamazuj.org/en/news/article/uns-guterres-concerned-about-escalation-of-fighting-in-sudans-gedaref" }
+        ]
+      },
+      {
+        id: "putin-called-the-finland-incursion-an-accident-and-raised-th",
+        date: "29 Dec",
+        mark: "two",
+        headline: "Putin called the Finland incursion an accident, and raised the warhead it could have carried",
+        line: "Finnish fighters shot down a Russian Kh-101 over Pyhajarvi on 23 December, and Finland's own investigation identified it. Putin then told Russian media the flight had been \"unintentional\", caused by a technical malfunction, and that Russia had ordered the missile destroyed but its military had no time, saying a shoot-down over Finland would have \"probably led to even more severe consequences\". He noted the Kh-101 can be equipped with a \"special warhead\", an apparent reference to its dual use, while saying this one carried a high-explosive one. Finland's government said there were \"so far no grounds to assume that the act was intentionally directed at Finland\"; analysts and European diplomats told CNN they read the flight path as another warning to NATO.",
+        sources: [
+          { label: "Finnish Government", href: "https://valtioneuvosto.fi/en/-/president-and-ministerial-committee-on-foreign-and-security-policy-discuss-the-territorial-violation-on-23-december-2026" },
+          { label: "CNN", href: "https://edition.cnn.com/2026/12/29/europe/putin-finland-missile-response-intl" },
+          { label: "TASS", href: "https://tass.com/politics/2242457" },
+          { label: "AP", href: "https://apnews.com/article/russia-finland-putin-missile-0a3806f570d0c4b0e739ba77d751c082" }
+        ]
+      },
+      {
+        id: "northern-cyprus-got-its-first-government-in-favour-of-reunif",
+        date: "29 Dec",
+        mark: "two",
+        headline: "Northern Cyprus got its first government in favour of reunification since 2019",
+        line: "Sila Usar Incirli took office as prime minister on Tuesday at the head of a coalition between the Republican Turkish Party and the Communal Democracy Party. It is the first administration in the north to support reunifying the divided island since 2019, and it takes over from one that had argued for a two-state settlement instead.",
+        sources: [
+          { label: "Cyprus Mail", href: "https://cyprus-mail.com/2026/12/29/incirli-ctp-tdp-take-over-turkish-cypriot-administration" },
+          { label: "Neos Kosmos", href: "https://neoskosmos.com/en/2026/12/30/news/north-cyprus-new-pro-reunification-govt-takes-office/" }
+        ]
+      },
+      {
+        id: "mongolia-enthroned-an-11-year-old-as-its-highest-buddhist-le",
+        date: "29 Dec",
+        mark: "two",
+        headline: "Mongolia enthroned an 11-year-old as its highest Buddhist leader, and China objected",
+        line: "The boy, born in the United States, was installed as the 10th Jebtsundamba Khutuktu, known in Mongolia as the Bogd, on the Lion Throne at Gandantegchinlen Monastery in Ulaanbaatar on Tuesday. China's government responded by calling on Mongolia to oppose the influence of the Dalai Lama in the country. Beijing has long asserted a right to approve Tibetan Buddhist reincarnations, so the ceremony sets the rivalry between Ulaanbaatar and Beijing over the faith on display.",
+        sources: [
+          { label: "AFP", href: "https://www.afp.com/en/mongolia-enthrones-boy-buddhist-leader-risking-china-ire" },
+          { label: "BBC", href: "https://www.bbc.com/news/articles/cm0rrz0pxwe2o" }
+        ]
+      },
+      {
+        id: "south-korea-will-end-the-year-having-sent-no-child-abroad-fo",
+        date: "29 Dec",
+        mark: "two",
+        headline: "South Korea will end the year having sent no child abroad for adoption",
+        line: "No foreign adoption by nonrelatives has been approved since July 2025, and the health ministry expects 2026 to close with none, the first year without one in seven decades; a single relative placement was approved this year. The government took over adoption services from private agencies in July 2025 and ratified the Hague adoption convention, after a programme tarnished by fraud and wrongful family separations.",
+        sources: [
+          { label: "AP", href: "https://apnews.com/article/south-korea-zero-foreign-adoptions-2026-6ea4ff36fab4b5eb8ced24c257332156" },
+          { label: "Maeil Business Newspaper", href: "https://www.mk.co.kr/en/society/12245221" }
+        ]
+      },
+      {
+        id: "ivory-coast-began-sending-750-soldiers-to-haiti-to-help-figh",
+        date: "29 Dec",
+        mark: "two",
+        headline: "Ivory Coast began sending 750 soldiers to Haiti to help fight the gangs",
+        line: "The first elements of the contingent left for Port-au-Prince on Tuesday to join the international Gang Suppression Force, the state-run newspaper Fraternite Matin reported, making it the first Ivorian military deployment outside Africa. The force has been operating alongside Haitian police since April.",
+        sources: [
+          { label: "AP", href: "https://apnews.com/article/ivory-coast-haiti-gangs-troops-db64904c025e76453ff85682055864d6" },
+          { label: "Le Monde", href: "https://www.lemonde.fr/en/le-monde-africa/article/2026/12/30/cote-d-ivoire-sends-troops-to-fight-gangs-in-haiti_6815932_124.html" }
+        ]
+      }
+    ]
+  },
+  {
     short: "Sun 27",
     long: "Sunday 27 December",
     stories: [
@@ -14919,7 +15007,7 @@ function App() {
       Header,
       {
         title: "A news page you can check",
-        fact: `${total} stories, checked Mon 28`,
+        fact: `${total} stories, checked Wed 30`,
         intro: "Every item here traces to a primary document, or to two independent outlets that agree. Each one carries the mark for which, and the links to see for yourself."
       }
     ),
@@ -14963,7 +15051,7 @@ function App() {
       ] })
     ] }),
     /* @__PURE__ */ jsx(Group, { label: "Left out", heading: true, children: /* @__PURE__ */ jsx(Callout, { title: "Two claims dropped", tone: "note", children: "The IRGC saying four oil tankers hit mines in the Strait of Hormuz: one side's claim, with no independent confirmation. And harassment allegations against Cockroach party volunteers: one outlet only." }) }),
-    /* @__PURE__ */ jsx(Closing, { children: "Checked Monday 28 December 2026. No item here is an outlet's unsourced claim; any that rest on a single account are marked so." })
+    /* @__PURE__ */ jsx(Closing, { children: "Checked Wednesday 30 December 2026. No item here is an outlet's unsourced claim; any that rest on a single account are marked so." })
   ] });
 }
 
