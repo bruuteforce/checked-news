@@ -14291,6 +14291,90 @@ var MARKS = {
 };
 var days = [
   {
+    short: "Thu 31",
+    long: "Thursday 31 December",
+    stories: [
+      {
+        id: "the-year-ends-with-more-wars-than-at-any-time-since-the-seco",
+        date: "31 Dec",
+        mark: "two",
+        headline: "The year ends with more wars than at any time since the Second World War",
+        line: "The International Rescue Committee's count, drawn from Uppsala Conflict Data Program figures, finds 65 armed conflicts across 35 countries, more than double the number in 2010, and 13 that passed 1,000 battle deaths in a year, up from four. Eight are fought between states, four times as many as in 2023 and the most since 1945. The wars that ended this decade had run 27 years on average, a decade longer than those that ended in the 2010s.",
+        sources: [
+          { label: "IRC, 2027 Emergency Watchlist", href: "https://www.rescue.org/sites/default/files/2026-12/Watchlist%202027%20Report_8.pdf" },
+          { label: "Uppsala University, on UCDP", href: "https://www.uu.se/en/news/2026/2026-06-09-ucdp-record-number-of-conflicts-between-states" }
+        ]
+      }
+    ]
+  },
+  {
+    short: "Wed 30",
+    long: "Wednesday 30 December",
+    stories: [
+      {
+        id: "washington-says-it-is-negotiating-with-havana-and-havana-say",
+        date: "30 Dec",
+        mark: "two",
+        headline: "Washington says it is negotiating with Havana, and Havana says there is no negotiation",
+        line: "Trump said Rubio had delivered the US terms to Cuban officials and was speaking to them \"on a daily basis, an hourly basis\", that the talks were \"extremely good\", and that patience with the Cuban dictatorship was not unlimited; he has also called the strike \"phase 1\" and said \"phase 1 is not the end\". Cuba's deputy foreign minister, Carlos de Cossio, answered on Wednesday that there had been communication between the two sides, \"as there always has been and as is natural\", but that Cuba is not engaged in a \"negotiation or structured dialogue\".",
+        sources: [
+          { label: "ABC News", href: "https://abcnews.com/International/live-updates/cuba-strike-live-updates-trump-us-targeted-cuban/?id=139205514" },
+          { label: "Reuters", href: "https://www.reuters.com/3fec1b0a85a0/legal/government/trump-faces-mounting-questions-over-cuba-strikes-us-weighs-next-steps-2026-12-29/" },
+          { label: "The Independent", href: "https://www.independent.co.uk/news/world/americas/us-cuba-trump-strikes-live-updates-attack-havana-b3109899.html" },
+          { label: "CNBC", href: "https://www.cnbc.com/2026/12/30/us-cuba-attack-trump-un.html" }
+        ]
+      },
+      {
+        id: "russia-and-ukraine-swapped-350-prisoners-each-then-began-the",
+        date: "30 Dec",
+        mark: "two",
+        headline: "Russia and Ukraine swapped 350 prisoners each, then began their second holiday truce",
+        line: "The exchange took place in Belarus, brokered with American and Emirati help, and another is tentatively planned for 7 January. The 48-hour ceasefire began at 2100 GMT, the second of three US-brokered holiday truces, with US European Command running a monitoring channel and no immediate reports of violations. Hours before it began, Russia hit Ukraine with what Zelensky called a massive missile and drone attack, cutting power to seven of Kyiv's ten districts, while Russian officials said a Ukrainian drone attack on Lgov in the Kursk region killed at least 10 people. Trump said he had spoken to Putin and had \"a strong feeling\" he wants to end the war.",
+        sources: [
+          { label: "AP", href: "https://apnews.com/article/russia-ukraine-war-attack-prisoner-swap-ceasefire-d0b8232d8d353420dae9849ba5166116" },
+          { label: "The Guardian", href: "https://www.theguardian.com/world/2026/dec/31/ukraine-war-briefing-new-year-truce-begins-russia" },
+          { label: "ABC News", href: "https://abcnews.com/Politics/trump-touts-us-brokered-russia-ukraine-prisoner-swap/story?id=139236391" },
+          { label: "DW", href: "https://www.dw.com/en/ukraine-war-new-year-ceasefire-begins/live-80321708" }
+        ]
+      },
+      {
+        id: "a-hacker-stole-code-for-two-gemini-models-and-alphabet-discl",
+        date: "30 Dec",
+        mark: "primary",
+        headline: "A hacker stole code for two Gemini models, and Alphabet disclosed it to regulators",
+        line: "In a filing under Item 1.05, Alphabet said that on 24 and 25 December Google suffered an intrusion into a standalone cloud testing environment hosting Gemini models, and that the attacker exploited a vulnerability involving an employee credential to obtain copies of code from Gemini 4 Hydrogen and Gemini 4 Carbon. Google said it blocked the access, saw no signs of model tampering, insider involvement or access to customer, user or training data, and had no indication other models were reached. Reuters quoted experts calling it the first disclosed theft of AI technology from a major Silicon Valley firm, and the FT reported the FBI is investigating.",
+        sources: [
+          { label: "Alphabet, Form 8-K", href: "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm" },
+          { label: "Reuters, via NBC News", href: "https://www.nbcnews.com/tech/tech-news/google-says-hacker-stole-code-two-gemini-ai-models-data-breach-rcna616960" },
+          { label: "The Verge", href: "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi" }
+        ]
+      },
+      {
+        id: "seoul-says-north-korea-stole-a-record-7-billion-in-crypto-th",
+        date: "30 Dec",
+        mark: "two",
+        headline: "Seoul says North Korea stole a record $7 billion in crypto this year",
+        line: "South Korea's intelligence service said the North hacked overseas virtual asset firms to take about $7 billion in 2026, a record, including October's Binance heist in which about $6.3 billion was stolen. The agency said the money is used to obtain foreign currency under sanctions, and warned of AI-driven attacks next year.",
+        sources: [
+          { label: "AFP", href: "https://www.afp.com/en/north-korea-stole-record-7-billion-cryptocurrency-2026-seoul" },
+          { label: "Al Jazeera", href: "https://www.aljazeera.com/news/2026/12/30/north-korea-stole-record-7bn-in-crypto-in-2026-seoul-spy-agency-says" }
+        ]
+      },
+      {
+        id: "the-eu-s-deforestation-rules-finally-applied-two-years-late",
+        date: "30 Dec",
+        mark: "two",
+        headline: "The EU's deforestation rules finally applied, two years late",
+        line: "Regulation (EU) 2023/1115 now requires companies placing or exporting the covered commodities in the EU to show they were not produced on land deforested after 31 December 2020, with large and medium-sized firms covered first and smaller ones given longer. It covers cattle, cocoa, coffee, palm oil, rubber, soya and wood, and their derived products, and its implementation had been delayed for two years.",
+        sources: [
+          { label: "European Commission", href: "https://trade.ec.europa.eu/access-to-markets/en/news/eudr-regulation-takes-effect-30-december-2026" },
+          { label: "Euronews", href: "https://www.euronews.com/2026/12/30/eu-anti-deforestation-rules-kick-in-after-years-of-resistance" },
+          { label: "Mongabay", href: "https://news.mongabay.com/short-article/2026/12/eu-antideforestation-law-goes-into-effect-finally/" }
+        ]
+      }
+    ]
+  },
+  {
     short: "Tue 29",
     long: "Tuesday 29 December",
     stories: [
@@ -14374,6 +14458,17 @@ var days = [
         sources: [
           { label: "AP", href: "https://apnews.com/article/ivory-coast-haiti-gangs-troops-db64904c025e76453ff85682055864d6" },
           { label: "Le Monde", href: "https://www.lemonde.fr/en/le-monde-africa/article/2026/12/30/cote-d-ivoire-sends-troops-to-fight-gangs-in-haiti_6815932_124.html" }
+        ]
+      },
+      {
+        id: "britain-and-france-declined-to-back-the-cuba-strikes-at-the-",
+        date: "29 Dec",
+        mark: "two",
+        headline: "Britain and France declined to back the Cuba strikes at the Security Council",
+        line: "At an emergency meeting on Tuesday two NATO allies broke with Washington: Britain and France declined to support the bombing, Germany also questioned its legality, the American ambassador, Mike Waltz, defended the action, and Guterres urged restraint. The same day, two US officials told Reuters that American spy agencies had focused on Cuba's drone programme and its overseas procurement, but that the findings did not indicate Cuba had the capability to launch a drone attack on the United States and suggested its drone technology was outdated. Congressional Democrats said they would move a war powers resolution to bar hostilities.",
+        sources: [
+          { label: "Reuters", href: "https://www.reuters.com/3fec1b0a85a0/legal/government/trump-faces-mounting-questions-over-cuba-strikes-us-weighs-next-steps-2026-12-29/" },
+          { label: "NBC News", href: "https://www.nbcnews.com/world/latin-america/live-blog/live-updates-trump-cuba-attack-scrutiny-congress-world-havana-strikes-rcna616873" }
         ]
       }
     ]
@@ -15097,7 +15192,7 @@ function App() {
       Header,
       {
         title: "A news page you can check",
-        fact: `${total} stories, checked Wed 30`,
+        fact: `${total} stories, checked Thu 31`,
         intro: "Every item here traces to a primary document, or to two independent outlets that agree. Each one carries the mark for which, and the links to see for yourself."
       }
     ),
@@ -15141,7 +15236,7 @@ function App() {
       ] })
     ] }),
     /* @__PURE__ */ jsx(Group, { label: "Left out", heading: true, children: /* @__PURE__ */ jsx(Callout, { title: "Two claims dropped", tone: "note", children: "The IRGC saying four oil tankers hit mines in the Strait of Hormuz: one side's claim, with no independent confirmation. And harassment allegations against Cockroach party volunteers: one outlet only." }) }),
-    /* @__PURE__ */ jsx(Closing, { children: "Checked Wednesday 30 December 2026. No item here is an outlet's unsourced claim; any that rest on a single account are marked so." })
+    /* @__PURE__ */ jsx(Closing, { children: "Checked Thursday 31 December 2026. No item here is an outlet's unsourced claim; any that rest on a single account are marked so." })
   ] });
 }
 
