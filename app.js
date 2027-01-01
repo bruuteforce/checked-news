@@ -14291,6 +14291,25 @@ var MARKS = {
 };
 var days = [
   {
+    short: "Fri 1",
+    long: "Friday 1 January",
+    stories: [
+      {
+        id: "the-gurez-avalanche-came-down-on-27-december-and-the-recover",
+        date: "1 Jan",
+        mark: "two",
+        headline: "The Gurez avalanche came down on 27 December, and the recovered toll is 44",
+        line: "The avalanche buried part of Gund Gul Sheikh village in the Tulail area of Gurez on the morning of 27 December, but word reached Dawar and Srinagar only on 31 December, four days later, because the area had lost its connectivity. By Friday afternoon 44 bodies had been recovered from the village and 12 people were still missing, and the army reached a second buried village the same day, where 13 bodies were found. On 31 December the science and technology minister, Jitendra Singh, said more than 65 lives had been lost across the disaster; that figure is not a count of bodies recovered at Gund Gul Sheikh, where 28 had been reported on the day the news broke.",
+        sources: [
+          { label: "The Indian Express", href: "https://indianexpress.com/article/india/gurez-avalanche-17-year-old-boy-umar-rescued-alive-after-five-days-44-bodies-recovered-12-missing-11029501/" },
+          { label: "The Tribune", href: "https://www.tribuneindia.com/news/j-k/army-reaches-avalanche-hit-village-in-j-k-rescue-operation-to-gather-pace/" },
+          { label: "The Hindu", href: "https://www.thehindu.com/news/national/jammu-and-kashmir/jammu-kashmir-bandipora-gurez-avalanche-death-toll-rescue-operations-weather-today-live-updates-january-1-2027/article71878842.ece" },
+          { label: "Hindustan Times", href: "https://www.hindustantimes.com/india-news/jammu-and-kashmir-gurez-avalanche-live-j-k-weather-today-avalanche-death-toll-army-rescue-operation-latest-updates-101798773949733.html" }
+        ]
+      }
+    ]
+  },
+  {
     short: "Thu 31",
     long: "Thursday 31 December",
     stories: [
