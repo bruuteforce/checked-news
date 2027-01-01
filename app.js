@@ -14304,6 +14304,67 @@ var days = [
           { label: "IRC, 2027 Emergency Watchlist", href: "https://www.rescue.org/sites/default/files/2026-12/Watchlist%202027%20Report_8.pdf" },
           { label: "Uppsala University, on UCDP", href: "https://www.uu.se/en/news/2026/2026-06-09-ucdp-record-number-of-conflicts-between-states" }
         ]
+      },
+      {
+        id: "at-least-65-people-were-killed-when-an-avalanche-buried-a-vi",
+        date: "31 Dec",
+        mark: "two",
+        headline: "At least 65 people were killed when an avalanche buried a village in Kashmir",
+        line: "The avalanche came down on GG Sheikh village in the Gurez valley, near the Line of Control, after days of heavy snow. Jitendra Singh, the science and technology minister, told reporters that recovering the bodies had been difficult because of the weather; the chief minister, Omar Abdullah, had said the count would end up around 60 after the deputy chief minister put it at 28 earlier in the day. The Army, the SDRF, the NDRF and an Indian Air Force task force from Kargil are working the site, and helicopters are on standby to bring more teams in. It is the worst single event in a snow week that had already killed more than 20 people across Jammu and Kashmir since Christmas.",
+        sources: [
+          { label: "AP", href: "https://apnews.com/article/kashmir-avalanche-gurez-village-india-ee2e7bd2c5f334c38507dff66905db9a" },
+          { label: "Al Jazeera", href: "https://www.aljazeera.com/news/2026/12/31/heaviest-snowfall-in-decades-kills-at-least-25-people-in-kashmir" },
+          { label: "NDTV", href: "https://www.ndtv.com/india-news/over-60-feared-buried-under-massive-avalanche-in-j-ks-gurez-village-12533983" },
+          { label: "The Indian Express", href: "https://indianexpress.com/article/india/gurez-avalanche-bandipora-kashmir-bodies-recovered-toll-fear-11028568/" }
+        ]
+      },
+      {
+        id: "trump-is-weighing-fresh-strikes-on-iran-and-tehran-says-it-i",
+        date: "31 Dec",
+        mark: "two",
+        headline: "Trump is weighing fresh strikes on Iran, and Tehran says it is more prepared for war than ever",
+        line: "Trump met his national security team at Mar-a-Lago on Wednesday evening to discuss his next move on Iran, and officials say he is weighing whether to resume major combat operations in the coming days; one said he is weighing strikes \"in order to try and get the Iranians back to the negotiating table\" and \"hasn't made a decision yet\". The discussion covered the naval blockade, the Strait of Hormuz and Iranian attacks on tankers. On Thursday Iran's foreign minister, Abbas Araghchi, spoke outside the Shajareh Tayyebeh school in Minab, which was struck on 28 February, called the attack deliberate and a war crime, and said Iran was \"more prepared for war than ever\" and would not bow to threats.",
+        sources: [
+          { label: "Axios", href: "https://www.axios.com/2026/12/30/trump-iran-meeting-national-security-team" },
+          { label: "IRNA", href: "https://www2.irna.ir/en/news/86364534/" },
+          { label: "Press TV", href: "https://www.presstv.co.uk/Detail/2026/12/31/784520/araghchi-in-new-year-message-iran-ready-for-war-with-astonishing-capabilities-dont-threaten-it" }
+        ]
+      },
+      {
+        id: "unifil-s-mandate-ended-after-48-years-with-the-withdrawal-ru",
+        date: "31 Dec",
+        mark: "two",
+        headline: "UNIFIL's mandate ended after 48 years, with the withdrawal running into 2027",
+        line: "Resolution 2844, adopted on 18 December by 13 votes to none with China and Russia abstaining, set the mandate to expire on 31 December 2026, with an orderly and safe withdrawal to follow and liquidation to begin no later than 31 December 2027. During the drawdown the force may still give the Lebanese army demining, engineering and maritime support, report on developments south of the Litani and liaise between the Lebanese and Israeli armies; the resolution says none of that is an extension of the mandate. The Council intends to decide by 31 March 2027 on future multilateral support to Lebanon. UNIFIL was created in 1978 to confirm Israel's withdrawal from the south.",
+        sources: [
+          { label: "UN Security Council", href: "https://press.un.org/en/2026/sc16549.doc.htm" },
+          { label: "UN Peacekeeping", href: "https://peacekeeping.un.org/en/press-releases/security-council-adopts-resolution-2844-2026" }
+        ]
+      },
+      {
+        id: "trump-banned-chinese-vehicles-from-the-us-market-until-at-le",
+        date: "31 Dec",
+        mark: "two",
+        headline: "Trump banned Chinese vehicles from the US market until at least 2042",
+        line: "The Connected Vehicle Security Act, which Trump signed on Wednesday, bars the import, manufacture and sale of vehicles linked to China, Russia, Iran or North Korea, and of certain connected-vehicle software, for fifteen years. The Commerce Department can extend the ban indefinitely, so 2042 is a floor. Congress passed it on 17 December with bipartisan support after it was held up in the Senate. The stated grounds were national security and jobs, and the legislation notes that China exports almost eight million vehicles a year, nearly twice any other country. Beijing's foreign ministry said Washington had \"violated market economy laws, overstretched the concept of national security and politicised and weaponised\" trade.",
+        sources: [
+          { label: "Reuters", href: "https://www.investing.com/news/stock-market-news/trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042-5108445" },
+          { label: "BBC", href: "https://www.bbc.com/news/articles/cr622xg3x9z9o" },
+          { label: "AP", href: "https://apnews.com/article/trump-chinese-car-ban-bill-c5a9fdb08871ad61013e6ed2a78d191d" },
+          { label: "RTHK, on Mao Ning", href: "https://news.rthk.hk/rthk/en/component/k2/1883531-20261231.htm" }
+        ]
+      },
+      {
+        id: "trump-banned-money-transfers-to-somalia-cutting-a-remittance",
+        date: "31 Dec",
+        mark: "primary",
+        headline: "Trump banned money transfers to Somalia, cutting a remittance lifeline",
+        line: "The executive order, signed on Wednesday, prohibits money transfers to Somalia \"from or through the United States, or from a U.S. person, wherever located\", and extends two earlier national emergencies on al-Shabaab financing. The White House says Somalia receives over $3 billion a year in family remittances which are \"routinely intercepted\" by al-Shabaab, without offering evidence; Trump announced it on 27 December saying the money \"routinely winds up in the hands of criminals, terrorists and radical jihadists\". Somalia received $3.13 billion in remittances in 2025, nearly a quarter of its GDP, and the American share of that has not been established. Somalia's foreign ministry objected before the signing, warning of an \"immediate burden\" on vulnerable households.",
+        sources: [
+          { label: "The White House", href: "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-protects-u-s-national-security-by-ending-money-transfers-to-somalia/" },
+          { label: "AP", href: "https://apnews.com/article/somalia-us-trump-remittances-ban-555601483c7cddf8cc8d742a45481e1d" },
+          { label: "The Hill", href: "https://thehill.com/homenews/administration/6308623-somalia-objects-trump-remittance-ban/" }
+        ]
       }
     ]
   },
@@ -14370,6 +14431,18 @@ var days = [
           { label: "European Commission", href: "https://trade.ec.europa.eu/access-to-markets/en/news/eudr-regulation-takes-effect-30-december-2026" },
           { label: "Euronews", href: "https://www.euronews.com/2026/12/30/eu-anti-deforestation-rules-kick-in-after-years-of-resistance" },
           { label: "Mongabay", href: "https://news.mongabay.com/short-article/2026/12/eu-antideforestation-law-goes-into-effect-finally/" }
+        ]
+      },
+      {
+        id: "india-set-up-its-delimitation-commission-with-two-years-to-r",
+        date: "30 Dec",
+        mark: "two",
+        headline: "India set up its Delimitation Commission with two years to redraw the seats",
+        line: "The Ministry of Law and Justice constituted the commission by notification on Wednesday night under section 3 of the Delimitation Act, 2026, with the retired Supreme Court judge Satish Chandra Sharma as chairperson and the chief election commissioner, Gyanesh Kumar, and the state election commissioners as ex officio members. It has two years from publication to redraw parliamentary and assembly constituencies, a process tied to the 33 per cent reservation for women. Five MPs and five MLAs from each state may be associate members, without the right to vote or to sign its decisions. The Opposition has demanded Gyanesh Kumar's removal and moved an impeachment motion against him.",
+        sources: [
+          { label: "The Indian Express", href: "https://indianexpress.com/article/india/delimitation-commission-panel-satish-chandra-sharma-head-gyanesh-kumar-member-women-reservation-11027569/" },
+          { label: "The Hindu", href: "https://www.thehindu.com/news/national/centre-forms-delimitation-commission-former-sc-judge-satish-chandra-sharma-to-chair-cec-gyanesh-is-kumar-ex-officio-member/article71874093.ece" },
+          { label: "LiveLaw", href: "https://www.livelaw.in/amp/top-stories/centre-appoints-ex-sc-judge-satish-chandra-sharma-as-chairperson-of-delimitation-commission-564443" }
         ]
       }
     ]
@@ -15192,7 +15265,7 @@ function App() {
       Header,
       {
         title: "A news page you can check",
-        fact: `${total} stories, checked Thu 31`,
+        fact: `${total} stories, checked Fri 1`,
         intro: "Every item here traces to a primary document, or to two independent outlets that agree. Each one carries the mark for which, and the links to see for yourself."
       }
     ),
@@ -15236,7 +15309,7 @@ function App() {
       ] })
     ] }),
     /* @__PURE__ */ jsx(Group, { label: "Left out", heading: true, children: /* @__PURE__ */ jsx(Callout, { title: "Two claims dropped", tone: "note", children: "The IRGC saying four oil tankers hit mines in the Strait of Hormuz: one side's claim, with no independent confirmation. And harassment allegations against Cockroach party volunteers: one outlet only." }) }),
-    /* @__PURE__ */ jsx(Closing, { children: "Checked Thursday 31 December 2026. No item here is an outlet's unsourced claim; any that rest on a single account are marked so." })
+    /* @__PURE__ */ jsx(Closing, { children: "Checked Friday 1 January 2027. No item here is an outlet's unsourced claim; any that rest on a single account are marked so." })
   ] });
 }
 
