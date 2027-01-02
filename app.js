@@ -14291,6 +14291,25 @@ var MARKS = {
 };
 var days = [
   {
+    short: "Sat 2",
+    long: "Saturday 2 January",
+    stories: [
+      {
+        id: "the-us-and-israel-resumed-major-strikes-on-iran-and-iran-fir",
+        date: "2 Jan",
+        mark: "two",
+        headline: "The US and Israel resumed major strikes on Iran, and Iran fired missiles at Israel",
+        line: "Trump announced on Friday that the United States had struck Iran in a \"missile, aerial, and drone attack\", and the two countries began what an Israeli official called Operation True Alliance, after months of pressure and diplomacy failed to end the war. Iranian state media reported explosions in Tehran, Isfahan, Mashhad, Qazvin and other cities, and the Israeli military said it hit military commanders, missile launch sites and air defences in central and western Iran. Iran's state broadcaster said it had fired \"the first wave\" of missiles at Israel; sirens sounded across the country and the Israeli military counted about 30 ballistic missiles, with no direct injuries reported. Israeli sources told Axios, Reuters and the Times of Israel that the air force struck Mashhad to try to kill the supreme leader, Mojtaba Khamenei; that is reported and not confirmed.",
+        sources: [
+          { label: "AP", href: "https://apnews.com/article/iran-us-strikes-explosions-3bc20ac4ffa4604c708d16c3c0dfce1a" },
+          { label: "BBC", href: "https://www.bbc.com/news/live/cm9wwgg2vnk9t" },
+          { label: "The Guardian", href: "https://www.theguardian.com/world/2027/jan/01/iran-explosions-trump" },
+          { label: "Axios", href: "https://www.axios.com/2027/01/01/us-strikes-iran-major-combat" }
+        ]
+      }
+    ]
+  },
+  {
     short: "Fri 1",
     long: "Friday 1 January",
     stories: [
@@ -14305,6 +14324,42 @@ var days = [
           { label: "The Tribune", href: "https://www.tribuneindia.com/news/j-k/army-reaches-avalanche-hit-village-in-j-k-rescue-operation-to-gather-pace/" },
           { label: "The Hindu", href: "https://www.thehindu.com/news/national/jammu-and-kashmir/jammu-kashmir-bandipora-gurez-avalanche-death-toll-rescue-operations-weather-today-live-updates-january-1-2027/article71878842.ece" },
           { label: "Hindustan Times", href: "https://www.hindustantimes.com/india-news/jammu-and-kashmir-gurez-avalanche-live-j-k-weather-today-avalanche-death-toll-army-rescue-operation-latest-updates-101798773949733.html" }
+        ]
+      },
+      {
+        id: "israeli-strikes-across-gaza-killed-at-least-20-palestinians-",
+        date: "1 Jan",
+        mark: "two",
+        headline: "Israeli strikes across Gaza killed at least 20 Palestinians on New Year's Day",
+        line: "Seven members of one family were killed in a strike in Gaza City, health officials said, in a day of attacks that Al Jazeera, the Guardian and CBC all put at 20 dead or more. The Israeli military said its recent strikes had killed five Hamas and Palestinian Islamic Jihad fighters, including a Hamas sniper who took part in the 7 October 2023 attack. In the occupied West Bank, settlers clashed with soldiers the same day.",
+        sources: [
+          { label: "Al Jazeera", href: "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children" },
+          { label: "CBC", href: "https://www.cbc.ca/news/world/israeli-strikes-gaza-january-1-9.7478867" },
+          { label: "The Guardian", href: "https://www.theguardian.com/world/2027/jan/01/israel-gaza-strikes-west-bank" }
+        ]
+      },
+      {
+        id: "britain-made-it-illegal-to-sell-tobacco-to-anyone-born-after",
+        date: "1 Jan",
+        mark: "two",
+        headline: "Britain made it illegal to sell tobacco to anyone born after 2008",
+        line: "The Tobacco and Vapes Act 2026 came into force on 1 January, so cigarettes and other tobacco products can no longer be sold to anyone born on or after 1 January 2009. Because the cut-off is fixed to a birth date rather than a minimum age, the cohort ages into a permanent ban. The government says the aim is the country's first smoke-free generation.",
+        sources: [
+          { label: "The Guardian", href: "https://www.theguardian.com/society/2027/jan/01/uk-new-smoking-tobacco-ban-sales-anyone-born-after-2008" },
+          { label: "legislation.gov.uk", href: "https://www.legislation.gov.uk/ukpga/2026/18/section/175" },
+          { label: "GOV.UK", href: "https://www.gov.uk/guidance/selling-tobacco-herbal-smoking-products-and-cigarette-papers" }
+        ]
+      },
+      {
+        id: "a-chinese-court-declared-evergrande-s-main-property-unit-ban",
+        date: "1 Jan",
+        mark: "two",
+        headline: "A Chinese court declared Evergrande's main property unit bankrupt",
+        line: "The Guangzhou Intermediate People's Court declared Hengda Real Estate Group bankrupt on 1 January, after finding that the company could not repay its debts and did not have enough assets to cover its liabilities. Hengda was the core development arm of the Evergrande group, whose default in 2021 opened the crisis in China's property sector. Lianhe Zaobao reported that Country Garden suspended offshore debt payments the same week.",
+        sources: [
+          { label: "AFP", href: "https://www.afp.com/en/china-court-declares-main-evergrande-property-unit-bankrupt" },
+          { label: "Reuters", href: "https://www.investing.com/news/stock-market-news/china-court-declares-evergrandes-main-property-unit-bankrupt-5109618" },
+          { label: "Lianhe Zaobao", href: "https://www.zaobao.com.sg/en/news/china/court-declares-hengda-real-estate-bankrupt-country-garden-suspends-offshore-debt-payments" }
         ]
       }
     ]
@@ -14383,6 +14438,32 @@ var days = [
           { label: "The White House", href: "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-protects-u-s-national-security-by-ending-money-transfers-to-somalia/" },
           { label: "AP", href: "https://apnews.com/article/somalia-us-trump-remittances-ban-555601483c7cddf8cc8d742a45481e1d" },
           { label: "The Hill", href: "https://thehill.com/homenews/administration/6308623-somalia-objects-trump-remittance-ban/" }
+        ]
+      },
+      {
+        id: "trump-raised-tariffs-on-canadian-vehicles-and-parts-to-35-pe",
+        date: "31 Dec",
+        mark: "primary",
+        headline: "Trump raised tariffs on Canadian vehicles and parts to 35 per cent",
+        line: "The proclamation, signed on 31 December, lifts tariffs on Canadian passenger vehicles and core auto parts from 25 to 35 per cent. For vehicles and parts that qualify under the USMCA the higher duty applies only to the value of the non-American content, and the duty takes effect a week after the Commerce Department publishes a Federal Register notice. The stated reason is Canada's own tariffs on American goods since March 2025. A separate 15 per cent tariff on refined copper was announced the day before.",
+        sources: [
+          { label: "The White House", href: "https://www.whitehouse.gov/presidential-actions/2026/12/strengthening-actions-taken-to-adjust-imports-of-automobiles-and-their-parts-into-the-united-states/" },
+          { label: "AP", href: "https://apnews.com/article/trump-autos-canada-tariffs-19cc3ebc5afa68049d39ff267957380b" },
+          { label: "BBC", href: "https://www.bbc.com/news/articles/cxr556j571y1o" },
+          { label: "The Globe and Mail", href: "https://www.theglobeandmail.com/world/us-politics/article-trump-imposes-15-per-cent-tariff-on-another-copper-category/" }
+        ]
+      },
+      {
+        id: "virginia-declared-a-cyber-emergency-the-fifth-state-to-do-so",
+        date: "31 Dec",
+        mark: "primary",
+        headline: "Virginia declared a cyber emergency, the fifth state to do so in December",
+        line: "Governor Abigail Spanberger signed Executive Order 27 on 31 December, declaring a state of emergency for 45 days, activating the Virginia Emergency Support Team and National Guard cyber teams, authorising emergency procurement and funding, and routing all state-agency incidents through the Commonwealth's Cyber Center. The agencies attacked over Christmas were the Department of Social Services and the Department of Wildlife Resources. The order cites artificial intelligence as accelerating the attacks, and says global incident-response providers have seen a 3,000 per cent rise in calls since 1 December. Axios counts Virginia as the fifth state to invoke emergency powers this month, after Maryland, and AP reports attacks on unemployment or payment systems in more than a dozen states.",
+        sources: [
+          { label: "Governor of Virginia", href: "https://www.governor.virginia.gov/newsroom/news-releases/2026/december-releases/name-1131771-en.html" },
+          { label: "Axios", href: "https://www.axios.com/2026/12/31/ai-hacking-cyber-emergency-states-virginia" },
+          { label: "AP", href: "https://apnews.com/article/unemployment-systems-offline-cyberattacks-ai-states-f1b7a062c2e6266ad4f1fb999c92f292" },
+          { label: "The Hill", href: "https://thehill.com/policy/technology/6310606-ai-states-of-emergency-cyberattacks-virginia-wyoming-kansas/" }
         ]
       }
     ]
@@ -15284,7 +15365,7 @@ function App() {
       Header,
       {
         title: "A news page you can check",
-        fact: `${total} stories, checked Fri 1`,
+        fact: `${total} stories, checked Sat 2`,
         intro: "Every item here traces to a primary document, or to two independent outlets that agree. Each one carries the mark for which, and the links to see for yourself."
       }
     ),
@@ -15328,7 +15409,7 @@ function App() {
       ] })
     ] }),
     /* @__PURE__ */ jsx(Group, { label: "Left out", heading: true, children: /* @__PURE__ */ jsx(Callout, { title: "Two claims dropped", tone: "note", children: "The IRGC saying four oil tankers hit mines in the Strait of Hormuz: one side's claim, with no independent confirmation. And harassment allegations against Cockroach party volunteers: one outlet only." }) }),
-    /* @__PURE__ */ jsx(Closing, { children: "Checked Friday 1 January 2027. No item here is an outlet's unsourced claim; any that rest on a single account are marked so." })
+    /* @__PURE__ */ jsx(Closing, { children: "Checked Saturday 2 January 2027. No item here is an outlet's unsourced claim; any that rest on a single account are marked so." })
   ] });
 }
 
